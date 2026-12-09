@@ -9,6 +9,8 @@ in test/baseline/*.expected.diff, each of which is a deliberate change:
   control  two unused gradients removed; the door window became a clipped hole (clip path added,
            the dead window fill removed, the glass overlay drawn by the generator); the eleven LEDs
            are filled in their own colour instead of being recoloured from CSS
+           the surround of the on-line keys is shaded as the raised surface it is: the panel's top
+           shade at its foot, lighter going up (gradient renamed raisedGrad; the outline is unchanged)
 
 --accept rewrites the expected diffs from the current output. Read the diff before using it."""
 import difflib, os, sys

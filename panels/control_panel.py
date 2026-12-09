@@ -136,10 +136,10 @@ def render(logo_svg):
     E('</g>')
     T(2767, 100, 'dB', 34, anchor='end')
 
-    # ===== on-line: continuous outline, key wells, keys =====
+    # ===== on-line: the raised surround (one shape: under the on-line keys and up the right of the fader), key wells, keys =====
     E(f'<path d="M {2932+OX} 43 L {2932+OX} 903 Q {2932+OX} 933 {2902+OX} 933 L {2748+OX} 933 Q {2735+OX} 933 {2735+OX} 920 '
       f'L {2735+OX} 823 Q {2735+OX} 810 {2722+OX} 810 L {2312+OX} 810 Q {2299+OX} 810 {2299+OX} 822 L {2300+OX} 1024 L {2928+OX} 1024 '
-      f'Q {2988+OX} 1024 {2988+OX} 964 L {2988+OX} 43 Z" fill="{G("recessGrad")}" stroke="#17171b" stroke-width="2"/>')
+      f'Q {2988+OX} 1024 {2988+OX} 964 L {2988+OX} 43 Z" fill="{G("raisedGrad")}" stroke="#17171b" stroke-width="2"/>')
     E(f'<path d="{rtop(2322,856,155,145,5)}" fill="{G("wellGrad")}" stroke="#17171b" stroke-width="1.5"/>')
     E(f'<path d="{rtop(2554,854,155,145,5)}" fill="{G("wellGrad")}" stroke="#17171b" stroke-width="1.5"/>')
     for kdef in ONLINE_KEYS: key(*kdef)
@@ -164,7 +164,7 @@ def render(logo_svg):
         lin('keyFace', [(0, '#43434a'), (1, '#3a3a40')]),
         lin('knobGrad', [(0, '#5a5b63'), (1, '#303036')]),
         lin('wellGrad', [(0, '#232327'), (1, '#2d2d32')]),
-        lin('recessGrad', [(0, '#242428'), (1, '#2e2e34')]),
+        lin('raisedGrad', [(0, '#4a4a50'), (1, '#3a3a3f')]),             # raised: its foot is the shade of the panel's top edge (panelBg), lighter going up
         lin('doorFace', [(0, '#3a3b41'), (1, '#2c2c32')]),
         lin('glassGrad', [(0, '#101216'), (1, '#05060a')]),
         lin('slotGrad', [(0, '#0a0a0c'), (0.5, '#1c1c20'), (1, '#0a0a0c')], x2=1, y2=0),

@@ -1,9 +1,13 @@
 --- baseline
 +++ now
-@@ -15,3 +14,0 @@
+@@ -13,5 +13,2 @@
+-stop offset=0 stop-color=#242428
+-stop offset=1 stop-color=#2e2e34
 -linearGradient x1=0 x2=0 y1=0 y2=1
 -stop offset=0 stop-color=#1b1b1f
 -stop offset=1 stop-color=#2a2a30
++stop offset=0 stop-color=#4a4a50
++stop offset=1 stop-color=#3a3a3f
 @@ -28,3 +24,0 @@
 -linearGradient x1=0 x2=0 y1=0 y2=1
 -stop offset=0 stop-color=#ffb347
@@ -36,6 +40,9 @@
 @@ -191 +186 @@
 -rect fill=url(#amber) height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=2644 y=246
 +rect fill=#e8961e height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=2644 y=246
+@@ -262 +257 @@
+-path d=M 2950 43 L 2950 903 Q 2950 933 2920 933 L 2766 933 Q 2753 933 2753 920 L 2753 823 Q 2753 810 2740 810 L 2330 810 Q 2317 810 2317 822 L 2318 1024 L 2946 1024 Q 3006 1024 3006 964 L 3006 43 Z fill=url(#recessGrad) stroke=#17171b stroke-width=2
++path d=M 2950 43 L 2950 903 Q 2950 933 2920 933 L 2766 933 Q 2753 933 2753 920 L 2753 823 Q 2753 810 2740 810 L 2330 810 Q 2317 810 2317 822 L 2318 1024 L 2946 1024 Q 3006 1024 3006 964 L 3006 43 Z fill=url(#raisedGrad) stroke=#17171b stroke-width=2
 @@ -271 +266 @@
 -rect fill=#5a6168 height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=2612 y=877
 +rect fill=#e8961e height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=2612 y=877
