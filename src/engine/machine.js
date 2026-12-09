@@ -334,6 +334,17 @@ function SLP50P(Z80ctor, romBytes, opts) {
   }
   M.breakpoints = {}; M.hit = null; M.trap = null;
   const TRAPS = { 0x00F0: 'unexpected interrupt', 0x00F6: 'unexpected interrupt', 0x0219: 'no free software timer', 0x0E66: 'unknown mode' };
+  // The firmware's seven tasks, by the address of each one's control block (the same names the bench shows).
+  const TASK_NAMES = { 0x8380: 'Subcode reader', 0x8680: 'Tick', 0x8400: 'Limit supervisor', 0x8480: 'Mechanism', 0x8500: 'Display', 0x8580: 'Panel', 0x8600: 'Mode controller' };
+  const taskName = function (a) { return TASK_NAMES[a] || 'unknown task at ' + a.toString(16).toUpperCase(); };
+  // What the stop at 0219 leaves to read: the task that asked for a delay (IY is its control block) and, for each of the
+  // eight delay slots 8318-831F, the task holding it and the milliseconds left on its counter at 832C-8333.
+  // A slot byte is the task's block address packed as bits 11-4 (so 8380 is held as 38); 00 is a free slot.
+  function timerSlots() {
+    const held = [];
+    for (let n = 0; n < 8; n++) { const b = mem[0x8318 + n]; held.push(b ? taskName(0x8000 | b << 4) + ' ' + (mem[0x832C + n] || 256) + ' ms' : 'free'); }
+    return 'Asked by: ' + taskName(cpu.get_iy()) + '. Slots 1 to 8: ' + held.join(', ');
+  }
   M.run = function (cycles) {
     const end = T + cycles; M.hit = null;
     while (T < end) {
@@ -341,7 +352,7 @@ function SLP50P(Z80ctor, romBytes, opts) {
       T += t; ctcTime(C712, t); ctcTime(C710, t); world(t);
       if (cpu.get_iff1() && anyPending()) { const v = pendingVector(); if (v >= 0) { cpu.interrupt(false, v); M.stats.irqs++; T += 19; } }
       const pc = cpu.get_pc();
-      if (TRAPS[pc] && !cpu.get_iff1() && !M.trap) { M.trap = { pc: pc, why: TRAPS[pc], t: T }; log('trap', 'processor stopped at ' + pc.toString(16).toUpperCase() + ': ' + TRAPS[pc]); }
+      if (TRAPS[pc] && !cpu.get_iff1() && !M.trap) { M.trap = { pc: pc, why: TRAPS[pc], t: T, detail: pc === 0x0219 ? timerSlots() : '' }; log('trap', 'processor stopped at ' + pc.toString(16).toUpperCase() + ': ' + TRAPS[pc] + (M.trap.detail ? '. ' + M.trap.detail : '')); }
       if (M.breakpoints[pc]) { M.hit = pc; break; }
     }
     return T;

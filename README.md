@@ -56,6 +56,7 @@ The same inputs always give the same bytes.
 | `node test/runtests.js` | 25 firmware scenarios driven through the key matrix |
 | `node test/worker-audio.js` | The audio path: order, gains, VU meters, output selection |
 | `node test/limits-check.js` | The firmware on discs of 99 tracks, 74 and 80 minutes |
+| `node test/trap-check.js` | What the "no free software timer" stop records |
 | `node test/mkimg.js`, `node test/mkaudio.js` | Make the test images and sound files (about 110 MB in `test/tmp`; FLAC, MP3 and M4A copies need ffmpeg) |
 | `node test/image-check.js`, `audio-modes.js`, `soak.js` | Disc images, what the machine emits in each mode, a long random-activity run |
 | `node test/discfiles-check.js` | Discs made from sound files: headers, layout, exact samples, refusals |

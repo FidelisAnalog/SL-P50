@@ -240,7 +240,7 @@ function makeBench(P, audio, source) {
     $('bRun').textContent = P.running ? 'Running' : 'Paused'; $('bRun').classList.toggle(ON, P.running);
     const bp = !P.running && S.hit !== null, trap = $('sTrap');
     trap.hidden = !(S.trap || bp);
-    if (S.trap) { trap.className = 'slp-notice slp-trap'; trap.textContent = 'PROCESSOR STOPPED: ' + S.trap.why; }
+    if (S.trap) { trap.className = 'slp-notice slp-trap'; trap.textContent = 'PROCESSOR STOPPED: ' + S.trap.why + (S.trap.detail ? '. ' + S.trap.detail : ''); }
     else if (bp) { trap.className = 'slp-notice'; trap.textContent = 'breakpoint at ' + hx(S.hit, 4) + ' ' + where(S.hit); }
     const door = W.doorClosed ? (W.disc ? 'closed, disc in: ' + (W.disc.name || 'disc') : 'closed, empty') : 'open';
     if ($('door').textContent !== door) $('door').textContent = door;
