@@ -496,6 +496,7 @@ function makeAudioOut(P) {
   let ctx = null, gain = null, primed = false, leadAcc = 0, leadN = 0;
   let qRate = 0, nextS = 0;                             // the queue's sample rate, and its end as a sample count on the audio clock
   let joinAt = null, held = [], noOutputAt = 0;         // joinAt: when (performance.now) a newly opened output should start; held: chunks waiting for it
+  const live = [];                                      // sources queued and not yet played out
 
   function open(rate) {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
@@ -535,6 +536,7 @@ function makeAudioOut(P) {
     if (m.l) {
       const buf = ctx.createBuffer(2, total, m.rate); buf.getChannelData(0).set(m.l); buf.getChannelData(1).set(m.r);
       const src = ctx.createBufferSource(); src.buffer = buf; src.connect(gain); src.start(when);
+      live.push(src); src.onended = function () { const i = live.indexOf(src); if (i >= 0) live.splice(i, 1); };
       A.audible++; if (A.keep) A.keep.push({ at: nextS, rate: m.rate, len: m.len, n: m.n, l: m.l, r: m.r, perf: performance.now() + (when - now) * 1000 });
     }
     nextS += total; A.chunks++; leadAcc += nextS / qRate - now; leadN++;
@@ -545,6 +547,16 @@ function makeAudioOut(P) {
     A.rate = Math.max(0.99, Math.min(1.01, 1 + (TARGET - A.lead) * 0.1)); P.send({ type: 'trim', v: A.rate });
   }, 1000);
   P.root.addEventListener('pointerdown', ensure, true); P.root.addEventListener('keydown', ensure, true);
+  // The page is going away (a refresh, a closed tab, a link followed). What is queued would otherwise be left in the
+  // browser's output: Safari plays it when the next page opens its own output. So stop it and close the output here.
+  // If the browser later brings this page back as it was, the next press inside the player opens a new output.
+  function shut() {
+    if (!ctx) return;
+    live.splice(0).forEach(function (s) { try { s.onended = null; s.stop(); s.disconnect(); } catch (e) {} });
+    try { gain.gain.value = 0; gain.disconnect(); ctx.close(); } catch (e) {}
+    ctx = null; gain = null; primed = false; joinAt = null; held = []; A.ctxRate = 0;
+  }
+  window.addEventListener('pagehide', shut);
 
   return {
     A: A, onAudio: onAudio,
