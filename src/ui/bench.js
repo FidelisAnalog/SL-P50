@@ -17,9 +17,9 @@ function makeBench(P, audio, source) {
   $('bRun').onclick = function () { send({ type: 'run', on: !P.running }); };
   $('speed').onchange = function () { audio.restart(); send({ type: 'speed', v: +$('speed').value }); };
   $('listen').onchange = function () { send({ type: 'listen', v: $('listen').value }); };
-  // Meters: "1982" is the service manual's calibration. "2000s" backs the meters off for discs mastered loud, which
+  // Meters: "1980s" is the service manual's calibration. "2000s" backs the meters off for discs mastered loud, which
   // otherwise sit against the end stop. Not a control on the player.
-  const METERS_2000S_DB = -12;
+  const METERS_2000S_DB = -9;
   $('vuMode').onchange = function () { send({ type: 'vuTrim', db: $('vuMode').value === '2000s' ? METERS_2000S_DB : 0 }); };
 
   // ---------------------------------------------------------------- discs
