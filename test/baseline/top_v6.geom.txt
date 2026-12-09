@@ -1,0 +1,536 @@
+svg font-family=Helvetica,Arial,sans-serif viewBox=0 0 3056 856
+defs
+linearGradient x1=0 x2=0 y1=0 y2=1
+stop offset=0 stop-color=#3a3a3f
+stop offset=1 stop-color=#28282c
+linearGradient x1=0 x2=0 y1=0 y2=1
+stop offset=0 stop-color=#1d1d21
+stop offset=1 stop-color=#2e2e34
+linearGradient x1=0 x2=0 y1=0 y2=1
+stop offset=0 stop-color=#0d0f13
+stop offset=1 stop-color=#05060a
+linearGradient x1=0 x2=0 y1=0 y2=1
+stop offset=0 stop-color=#cbccd1
+stop offset=0.5 stop-color=#9a9ba2
+stop offset=1 stop-color=#7f8087
+linearGradient x1=0 x2=0 y1=0 y2=1
+stop offset=0 stop-color=#0b0b0e
+stop offset=1 stop-color=#222226
+radialGradient cx=0.38 cy=0.3 r=0.85
+stop offset=0 stop-color=#6c6d74
+stop offset=0.5 stop-color=#45464c
+stop offset=1 stop-color=#282a2f
+pattern height=9 patternUnits=userSpaceOnUse width=9
+rect fill=#0b0e10 height=9 width=9
+circle cx=4.5 cy=4.5 fill=#1b2026 r=2.5
+rect fill=url(#panelBg) height=856 width=3056 x=0 y=0
+rect height=691 rx=0 width=2277 x=75 y=86
+rect height=651 rx=0 width=2237 x=95 y=106
+rect height=65 rx=0 width=135 x=434 y=653
+text style=font-size:42px text-anchor=middle x=503 y=697 | cue
+rect height=59 rx=0 width=135 x=625 y=657
+text style=font-size:42px text-anchor=middle x=693 y=697 | on line
+rect height=60 rx=0 width=135 x=1243 y=557
+text style=font-size:43px text-anchor=middle x=1313 y=602 | error
+rect height=29 rx=0 width=91 x=1388 y=388
+text style=font-size:23px text-anchor=middle x=1433 y=410 | search
+rect height=8 rx=0 width=30 x=870 y=659
+polygon points=1741,380 1744,377 1760,377 1762,380 1759,383 1743,383
+polygon points=1737,402 1740,399 1756,399 1758,402 1755,405 1739,405
+polygon points=1733,424 1736,421 1752,421 1754,424 1751,427 1735,427
+polygon points=1740,381 1742,384 1740,398 1736,401 1734,398 1736,384
+polygon points=1763,381 1765,384 1763,398 1759,401 1757,398 1759,384
+polygon points=1736,403 1738,406 1736,420 1732,423 1730,420 1732,406
+polygon points=1759,403 1761,406 1759,420 1755,423 1753,420 1755,406
+polygon points=1784,380 1788,377 1801,377 1804,380 1800,383 1787,383
+polygon points=1780,402 1784,399 1797,399 1800,402 1796,405 1783,405
+polygon points=1776,424 1780,421 1793,421 1796,424 1792,427 1779,427
+polygon points=1783,381 1786,384 1783,398 1780,401 1777,398 1780,384
+polygon points=1804,381 1807,384 1804,398 1801,401 1798,398 1801,384
+polygon points=1779,403 1782,406 1779,420 1776,423 1773,420 1776,406
+polygon points=1800,403 1803,406 1800,420 1797,423 1794,420 1797,406
+polygon points=1933,380 1936,377 1951,377 1953,380 1950,383 1935,383
+polygon points=1929,402 1932,399 1947,399 1949,402 1946,405 1931,405
+polygon points=1925,424 1928,421 1943,421 1945,424 1942,427 1927,427
+polygon points=1932,381 1934,384 1931,398 1928,401 1926,398 1928,384
+polygon points=1954,381 1956,384 1954,398 1950,401 1948,398 1951,384
+polygon points=1928,403 1930,406 1927,420 1924,423 1922,420 1924,406
+polygon points=1950,403 1952,406 1950,420 1946,423 1944,420 1947,406
+polygon points=1974,380 1977,377 1992,377 1994,380 1991,383 1976,383
+polygon points=1970,402 1973,399 1988,399 1990,402 1987,405 1972,405
+polygon points=1966,424 1969,421 1984,421 1986,424 1983,427 1968,427
+polygon points=1973,381 1975,384 1972,398 1969,401 1967,398 1969,384
+polygon points=1995,381 1997,384 1995,398 1991,401 1989,398 1992,384
+polygon points=1969,403 1971,406 1968,420 1965,423 1963,420 1965,406
+polygon points=1991,403 1993,406 1991,420 1987,423 1985,420 1988,406
+polygon points=2036,380 2039,377 2055,377 2057,380 2054,383 2038,383
+polygon points=2032,402 2035,399 2051,399 2053,402 2050,405 2034,405
+polygon points=2028,424 2031,421 2047,421 2049,424 2046,427 2030,427
+polygon points=2035,381 2037,384 2035,398 2031,401 2029,398 2031,384
+polygon points=2058,381 2060,384 2058,398 2054,401 2052,398 2054,384
+polygon points=2031,403 2033,406 2031,420 2027,423 2025,420 2027,406
+polygon points=2054,403 2056,406 2054,420 2050,423 2048,420 2050,406
+polygon points=2077,380 2080,377 2096,377 2098,380 2095,383 2079,383
+polygon points=2073,402 2076,399 2092,399 2094,402 2091,405 2075,405
+polygon points=2069,424 2072,421 2088,421 2090,424 2087,427 2071,427
+polygon points=2076,381 2078,384 2076,398 2072,401 2070,398 2072,384
+polygon points=2099,381 2101,384 2099,398 2095,401 2093,398 2095,384
+polygon points=2072,403 2074,406 2072,420 2068,423 2066,420 2068,406
+polygon points=2095,403 2097,406 2095,420 2091,423 2089,420 2091,406
+polygon points=1455,560 1460,556 1492,556 1496,560 1491,564 1459,564
+polygon points=1448,600 1453,596 1485,596 1489,600 1483,604 1452,604
+polygon points=1441,640 1446,636 1478,636 1481,640 1476,644 1444,644
+polygon points=1453,562 1457,566 1452,594 1447,598 1443,594 1448,566
+polygon points=1497,562 1501,566 1495,594 1490,598 1487,594 1492,566
+polygon points=1446,602 1450,606 1445,634 1439,638 1436,634 1441,606
+polygon points=1490,602 1493,606 1488,634 1483,638 1479,634 1485,606
+polygon points=1546,560 1551,556 1581,556 1584,560 1579,564 1549,564
+polygon points=1538,600 1544,596 1573,596 1577,600 1572,604 1542,604
+polygon points=1531,640 1536,636 1566,636 1570,640 1565,644 1535,644
+polygon points=1544,562 1547,566 1542,594 1537,598 1534,594 1539,566
+polygon points=1586,562 1589,566 1584,594 1579,598 1575,594 1580,566
+polygon points=1537,602 1540,606 1535,634 1530,638 1526,634 1532,606
+polygon points=1578,602 1582,606 1577,634 1572,638 1568,634 1573,606
+polygon points=1643,579 1648,575 1665,575 1669,579 1664,583 1646,583
+polygon points=1637,609 1643,605 1660,605 1663,609 1658,613 1641,613
+polygon points=1632,639 1637,635 1654,635 1658,639 1653,643 1636,643
+polygon points=1641,581 1645,585 1641,603 1636,607 1633,603 1636,585
+polygon points=1670,581 1674,585 1670,603 1665,607 1662,603 1665,585
+polygon points=1636,611 1639,615 1636,633 1631,637 1627,633 1631,615
+polygon points=1665,611 1668,615 1665,633 1660,637 1656,633 1660,615
+polygon points=1699,579 1704,575 1721,575 1725,579 1720,583 1702,583
+polygon points=1693,609 1699,605 1716,605 1719,609 1714,613 1697,613
+polygon points=1688,639 1693,635 1710,635 1714,639 1709,643 1692,643
+polygon points=1697,581 1701,585 1697,603 1692,607 1689,603 1692,585
+polygon points=1726,581 1730,585 1726,603 1721,607 1718,603 1721,585
+polygon points=1692,611 1695,615 1692,633 1687,637 1683,633 1687,615
+polygon points=1721,611 1724,615 1721,633 1716,637 1712,633 1716,615
+polygon points=1794,559 1799,555 1831,555 1835,559 1830,563 1798,563
+polygon points=1787,599 1792,595 1824,595 1828,599 1822,603 1791,603
+polygon points=1780,639 1785,635 1817,635 1820,639 1815,643 1783,643
+polygon points=1792,561 1796,565 1791,593 1786,597 1782,593 1787,565
+polygon points=1836,561 1840,565 1834,593 1829,597 1826,593 1831,565
+polygon points=1785,601 1789,605 1784,633 1778,637 1775,633 1780,605
+polygon points=1829,601 1832,605 1827,633 1822,637 1818,633 1824,605
+polygon points=1885,559 1890,555 1920,555 1923,559 1918,563 1888,563
+polygon points=1877,599 1883,595 1912,595 1916,599 1911,603 1881,603
+polygon points=1870,639 1875,635 1905,635 1909,639 1904,643 1874,643
+polygon points=1883,561 1886,565 1881,593 1876,597 1873,593 1878,565
+polygon points=1925,561 1928,565 1923,593 1918,597 1914,593 1919,565
+polygon points=1876,601 1879,605 1874,633 1869,637 1865,633 1871,605
+polygon points=1917,601 1921,605 1916,633 1911,637 1907,633 1912,605
+polygon points=1986,557 1991,553 2020,553 2023,557 2018,561 1989,561
+polygon points=1978,597 1983,593 2013,593 2016,597 2011,601 1982,601
+polygon points=1971,637 1976,633 2005,633 2009,637 2004,641 1975,641
+polygon points=1984,559 1987,563 1982,591 1977,595 1974,591 1979,563
+polygon points=2025,559 2028,563 2023,591 2018,595 2014,591 2020,563
+polygon points=1977,599 1980,603 1975,631 1970,635 1966,631 1971,603
+polygon points=2017,599 2021,603 2016,631 2011,635 2007,631 2012,603
+polygon points=2073,557 2078,553 2108,553 2111,557 2106,561 2076,561
+polygon points=2065,597 2071,593 2100,593 2104,597 2099,601 2069,601
+polygon points=2058,637 2063,633 2093,633 2097,637 2092,641 2062,641
+polygon points=2071,559 2074,563 2069,591 2064,595 2061,591 2066,563
+polygon points=2113,559 2116,563 2111,591 2106,595 2102,591 2107,563
+polygon points=2064,599 2067,603 2062,631 2057,635 2053,631 2059,603
+polygon points=2105,599 2109,603 2104,631 2099,635 2095,631 2100,603
+polygon points=2173,579 2178,575 2195,575 2199,579 2194,583 2176,583
+polygon points=2167,609 2173,605 2190,605 2193,609 2188,613 2171,613
+polygon points=2162,639 2167,635 2184,635 2188,639 2183,643 2166,643
+polygon points=2171,581 2175,585 2171,603 2166,607 2163,603 2166,585
+polygon points=2200,581 2204,585 2200,603 2195,607 2192,603 2195,585
+polygon points=2166,611 2169,615 2166,633 2161,637 2157,633 2161,615
+polygon points=2195,611 2198,615 2195,633 2190,637 2186,633 2190,615
+polygon points=2230,579 2235,575 2251,575 2255,579 2250,583 2233,583
+polygon points=2224,609 2229,605 2246,605 2250,609 2244,613 2228,613
+polygon points=2219,639 2224,635 2241,635 2244,639 2239,643 2222,643
+polygon points=2228,581 2231,585 2228,603 2223,607 2219,603 2223,585
+polygon points=2256,581 2260,585 2257,603 2251,607 2248,603 2251,585
+polygon points=2222,611 2226,615 2223,633 2218,637 2214,633 2217,615
+polygon points=2251,611 2254,615 2251,633 2246,637 2242,633 2246,615
+circle cx=2013 cy=395 r=3
+circle cx=2010 cy=412 r=3
+circle cx=1947 cy=584 r=4
+circle cx=1947 cy=620 r=4
+text style=font-size:27px text-anchor=middle x=1308 y=268 | actual
+text style=font-size:27px text-anchor=middle x=1308 y=327 | track
+text style=font-size:27px text-anchor=middle x=1308 y=348 | start
+text style=font-size:23px text-anchor=middle x=1689 y=410 | track
+text style=font-size:23px text-anchor=middle x=1883 y=410 | time
+text style=font-size:27px text-anchor=middle x=1987 y=449 | min
+text style=font-size:27px text-anchor=middle x=2090 y=449 | sec
+text style=font-size:28px text-anchor=middle x=1505 y=681 | track
+text style=font-size:28px text-anchor=middle x=1673 y=681 | index
+text style=font-size:28px text-anchor=middle x=1844 y=681 | min
+text style=font-size:28px text-anchor=middle x=2034 y=681 | sec
+text style=font-size:28px text-anchor=middle x=2203 y=681 | frame
+rect height=8 rx=0 width=30 x=1489 y=694
+rect height=8 rx=0 width=30 x=1660 y=694
+rect height=8 rx=0 width=30 x=1828 y=694
+rect height=8 rx=0 width=30 x=2022 y=694
+rect height=8 rx=0 width=30 x=2186 y=694
+text style=font-size:27px text-anchor=middle x=882 y=705 | emphasis
+line stroke-linecap=square x1=1374 x2=1447 y1=239 y2=239
+line x1=1374 x2=1374 y1=220 y2=239
+line x1=1411 x2=1411 y1=220 y2=239
+line x1=1447 x2=1447 y1=220 y2=239
+text style=font-size:27px text-anchor=end x=1447 y=214 | 10
+line stroke-linecap=square x1=1469 x2=1543 y1=239 y2=239
+line x1=1469 x2=1469 y1=220 y2=239
+line x1=1506 x2=1506 y1=220 y2=239
+line x1=1543 x2=1543 y1=220 y2=239
+text style=font-size:27px text-anchor=end x=1543 y=214 | 20
+line stroke-linecap=square x1=1564 x2=1638 y1=239 y2=239
+line x1=1564 x2=1564 y1=220 y2=239
+line x1=1601 x2=1601 y1=220 y2=239
+line x1=1638 x2=1638 y1=220 y2=239
+text style=font-size:27px text-anchor=end x=1638 y=214 | 30
+line stroke-linecap=square x1=1659 x2=1733 y1=239 y2=239
+line x1=1659 x2=1659 y1=220 y2=239
+line x1=1696 x2=1696 y1=220 y2=239
+line x1=1733 x2=1733 y1=220 y2=239
+text style=font-size:27px text-anchor=end x=1733 y=214 | 40
+line stroke-linecap=square x1=1754 x2=1828 y1=239 y2=239
+line x1=1754 x2=1754 y1=220 y2=239
+line x1=1791 x2=1791 y1=220 y2=239
+line x1=1828 x2=1828 y1=220 y2=239
+text style=font-size:27px text-anchor=end x=1828 y=214 | 50
+line stroke-linecap=square x1=1849 x2=1923 y1=239 y2=239
+line x1=1849 x2=1849 y1=220 y2=239
+line x1=1886 x2=1886 y1=220 y2=239
+line x1=1923 x2=1923 y1=220 y2=239
+text style=font-size:27px text-anchor=end x=1923 y=214 | 60
+line stroke-linecap=square x1=1944 x2=2018 y1=239 y2=239
+line x1=1944 x2=1944 y1=220 y2=239
+line x1=1981 x2=1981 y1=220 y2=239
+line x1=2018 x2=2018 y1=220 y2=239
+text style=font-size:27px text-anchor=end x=2018 y=214 | 70
+line stroke-linecap=square x1=2039 x2=2113 y1=239 y2=239
+line x1=2039 x2=2039 y1=220 y2=239
+line x1=2076 x2=2076 y1=220 y2=239
+line x1=2113 x2=2113 y1=220 y2=239
+text style=font-size:27px text-anchor=end x=2113 y=214 | 80
+line x1=1374 x2=1374 y1=247 y2=289
+line x1=1374 x2=1374 y1=297 y2=330
+line x1=1382 x2=1382 y1=247 y2=289
+line x1=1382 x2=1382 y1=297 y2=330
+line x1=1390 x2=1390 y1=247 y2=289
+line x1=1390 x2=1390 y1=297 y2=330
+line x1=1399 x2=1399 y1=247 y2=289
+line x1=1399 x2=1399 y1=297 y2=330
+line x1=1407 x2=1407 y1=247 y2=289
+line x1=1407 x2=1407 y1=297 y2=330
+line x1=1415 x2=1415 y1=247 y2=289
+line x1=1415 x2=1415 y1=297 y2=330
+line x1=1423 x2=1423 y1=247 y2=289
+line x1=1423 x2=1423 y1=297 y2=330
+line x1=1431 x2=1431 y1=247 y2=289
+line x1=1431 x2=1431 y1=297 y2=330
+line x1=1439 x2=1439 y1=247 y2=289
+line x1=1439 x2=1439 y1=297 y2=330
+line x1=1447 x2=1447 y1=247 y2=289
+line x1=1447 x2=1447 y1=297 y2=330
+line x1=1469 x2=1469 y1=247 y2=289
+line x1=1469 x2=1469 y1=297 y2=330
+line x1=1477 x2=1477 y1=247 y2=289
+line x1=1477 x2=1477 y1=297 y2=330
+line x1=1485 x2=1485 y1=247 y2=289
+line x1=1485 x2=1485 y1=297 y2=330
+line x1=1494 x2=1494 y1=247 y2=289
+line x1=1494 x2=1494 y1=297 y2=330
+line x1=1502 x2=1502 y1=247 y2=289
+line x1=1502 x2=1502 y1=297 y2=330
+line x1=1510 x2=1510 y1=247 y2=289
+line x1=1510 x2=1510 y1=297 y2=330
+line x1=1518 x2=1518 y1=247 y2=289
+line x1=1518 x2=1518 y1=297 y2=330
+line x1=1526 x2=1526 y1=247 y2=289
+line x1=1526 x2=1526 y1=297 y2=330
+line x1=1534 x2=1534 y1=247 y2=289
+line x1=1534 x2=1534 y1=297 y2=330
+line x1=1543 x2=1543 y1=247 y2=289
+line x1=1543 x2=1543 y1=297 y2=330
+line x1=1564 x2=1564 y1=247 y2=289
+line x1=1564 x2=1564 y1=297 y2=330
+line x1=1572 x2=1572 y1=247 y2=289
+line x1=1572 x2=1572 y1=297 y2=330
+line x1=1581 x2=1581 y1=247 y2=289
+line x1=1581 x2=1581 y1=297 y2=330
+line x1=1589 x2=1589 y1=247 y2=289
+line x1=1589 x2=1589 y1=297 y2=330
+line x1=1597 x2=1597 y1=247 y2=289
+line x1=1597 x2=1597 y1=297 y2=330
+line x1=1605 x2=1605 y1=247 y2=289
+line x1=1605 x2=1605 y1=297 y2=330
+line x1=1613 x2=1613 y1=247 y2=289
+line x1=1613 x2=1613 y1=297 y2=330
+line x1=1621 x2=1621 y1=247 y2=289
+line x1=1621 x2=1621 y1=297 y2=330
+line x1=1629 x2=1629 y1=247 y2=289
+line x1=1629 x2=1629 y1=297 y2=330
+line x1=1638 x2=1638 y1=247 y2=289
+line x1=1638 x2=1638 y1=297 y2=330
+line x1=1659 x2=1659 y1=247 y2=289
+line x1=1659 x2=1659 y1=297 y2=330
+line x1=1667 x2=1667 y1=247 y2=289
+line x1=1667 x2=1667 y1=297 y2=330
+line x1=1676 x2=1676 y1=247 y2=289
+line x1=1676 x2=1676 y1=297 y2=330
+line x1=1684 x2=1684 y1=247 y2=289
+line x1=1684 x2=1684 y1=297 y2=330
+line x1=1692 x2=1692 y1=247 y2=289
+line x1=1692 x2=1692 y1=297 y2=330
+line x1=1700 x2=1700 y1=247 y2=289
+line x1=1700 x2=1700 y1=297 y2=330
+line x1=1708 x2=1708 y1=247 y2=289
+line x1=1708 x2=1708 y1=297 y2=330
+line x1=1716 x2=1716 y1=247 y2=289
+line x1=1716 x2=1716 y1=297 y2=330
+line x1=1725 x2=1725 y1=247 y2=289
+line x1=1725 x2=1725 y1=297 y2=330
+line x1=1733 x2=1733 y1=247 y2=289
+line x1=1733 x2=1733 y1=297 y2=330
+line x1=1754 x2=1754 y1=247 y2=289
+line x1=1754 x2=1754 y1=297 y2=330
+line x1=1762 x2=1762 y1=247 y2=289
+line x1=1762 x2=1762 y1=297 y2=330
+line x1=1771 x2=1771 y1=247 y2=289
+line x1=1771 x2=1771 y1=297 y2=330
+line x1=1779 x2=1779 y1=247 y2=289
+line x1=1779 x2=1779 y1=297 y2=330
+line x1=1787 x2=1787 y1=247 y2=289
+line x1=1787 x2=1787 y1=297 y2=330
+line x1=1795 x2=1795 y1=247 y2=289
+line x1=1795 x2=1795 y1=297 y2=330
+line x1=1803 x2=1803 y1=247 y2=289
+line x1=1803 x2=1803 y1=297 y2=330
+line x1=1811 x2=1811 y1=247 y2=289
+line x1=1811 x2=1811 y1=297 y2=330
+line x1=1820 x2=1820 y1=247 y2=289
+line x1=1820 x2=1820 y1=297 y2=330
+line x1=1828 x2=1828 y1=247 y2=289
+line x1=1828 x2=1828 y1=297 y2=330
+line x1=1849 x2=1849 y1=247 y2=289
+line x1=1849 x2=1849 y1=297 y2=330
+line x1=1858 x2=1858 y1=247 y2=289
+line x1=1858 x2=1858 y1=297 y2=330
+line x1=1866 x2=1866 y1=247 y2=289
+line x1=1866 x2=1866 y1=297 y2=330
+line x1=1874 x2=1874 y1=247 y2=289
+line x1=1874 x2=1874 y1=297 y2=330
+line x1=1882 x2=1882 y1=247 y2=289
+line x1=1882 x2=1882 y1=297 y2=330
+line x1=1890 x2=1890 y1=247 y2=289
+line x1=1890 x2=1890 y1=297 y2=330
+line x1=1898 x2=1898 y1=247 y2=289
+line x1=1898 x2=1898 y1=297 y2=330
+line x1=1906 x2=1906 y1=247 y2=289
+line x1=1906 x2=1906 y1=297 y2=330
+line x1=1915 x2=1915 y1=247 y2=289
+line x1=1915 x2=1915 y1=297 y2=330
+line x1=1923 x2=1923 y1=247 y2=289
+line x1=1923 x2=1923 y1=297 y2=330
+line x1=1944 x2=1944 y1=247 y2=289
+line x1=1944 x2=1944 y1=297 y2=330
+line x1=1953 x2=1953 y1=247 y2=289
+line x1=1953 x2=1953 y1=297 y2=330
+line x1=1961 x2=1961 y1=247 y2=289
+line x1=1961 x2=1961 y1=297 y2=330
+line x1=1969 x2=1969 y1=247 y2=289
+line x1=1969 x2=1969 y1=297 y2=330
+line x1=1977 x2=1977 y1=247 y2=289
+line x1=1977 x2=1977 y1=297 y2=330
+line x1=1985 x2=1985 y1=247 y2=289
+line x1=1985 x2=1985 y1=297 y2=330
+line x1=1993 x2=1993 y1=247 y2=289
+line x1=1993 x2=1993 y1=297 y2=330
+line x1=2002 x2=2002 y1=247 y2=289
+line x1=2002 x2=2002 y1=297 y2=330
+line x1=2010 x2=2010 y1=247 y2=289
+line x1=2010 x2=2010 y1=297 y2=330
+line x1=2018 x2=2018 y1=247 y2=289
+line x1=2018 x2=2018 y1=297 y2=330
+line x1=2039 x2=2039 y1=247 y2=289
+line x1=2039 x2=2039 y1=297 y2=330
+line x1=2048 x2=2048 y1=247 y2=289
+line x1=2048 x2=2048 y1=297 y2=330
+line x1=2056 x2=2056 y1=247 y2=289
+line x1=2056 x2=2056 y1=297 y2=330
+line x1=2064 x2=2064 y1=247 y2=289
+line x1=2064 x2=2064 y1=297 y2=330
+line x1=2072 x2=2072 y1=247 y2=289
+line x1=2072 x2=2072 y1=297 y2=330
+line x1=2080 x2=2080 y1=247 y2=289
+line x1=2080 x2=2080 y1=297 y2=330
+line x1=2088 x2=2088 y1=247 y2=289
+line x1=2088 x2=2088 y1=297 y2=330
+line x1=2097 x2=2097 y1=247 y2=289
+line x1=2097 x2=2097 y1=297 y2=330
+line x1=2105 x2=2105 y1=247 y2=289
+line x1=2105 x2=2105 y1=297 y2=330
+line x1=2113 x2=2113 y1=247 y2=289
+line x1=2113 x2=2113 y1=297 y2=330
+line x1=1374 x2=1374 y1=334 y2=359
+line x1=1382 x2=1382 y1=334 y2=359
+line x1=1390 x2=1390 y1=334 y2=359
+line x1=1399 x2=1399 y1=334 y2=359
+line x1=1407 x2=1407 y1=334 y2=359
+line x1=1415 x2=1415 y1=334 y2=359
+line x1=1423 x2=1423 y1=334 y2=359
+line x1=1431 x2=1431 y1=334 y2=359
+line x1=1439 x2=1439 y1=334 y2=359
+line x1=1447 x2=1447 y1=334 y2=359
+line x1=1469 x2=1469 y1=334 y2=359
+line x1=1477 x2=1477 y1=334 y2=359
+line x1=1485 x2=1485 y1=334 y2=359
+line x1=1494 x2=1494 y1=334 y2=359
+line x1=1502 x2=1502 y1=334 y2=359
+line x1=1510 x2=1510 y1=334 y2=359
+line x1=1518 x2=1518 y1=334 y2=359
+line x1=1526 x2=1526 y1=334 y2=359
+line x1=1534 x2=1534 y1=334 y2=359
+line x1=1543 x2=1543 y1=334 y2=359
+line x1=1564 x2=1564 y1=334 y2=359
+line x1=1572 x2=1572 y1=334 y2=359
+line x1=1581 x2=1581 y1=334 y2=359
+line x1=1589 x2=1589 y1=334 y2=359
+line x1=1597 x2=1597 y1=334 y2=359
+line x1=1605 x2=1605 y1=334 y2=359
+line x1=1613 x2=1613 y1=334 y2=359
+line x1=1621 x2=1621 y1=334 y2=359
+line x1=1629 x2=1629 y1=334 y2=359
+line x1=1638 x2=1638 y1=334 y2=359
+line x1=1659 x2=1659 y1=334 y2=359
+line x1=1667 x2=1667 y1=334 y2=359
+line x1=1676 x2=1676 y1=334 y2=359
+line x1=1684 x2=1684 y1=334 y2=359
+line x1=1692 x2=1692 y1=334 y2=359
+line x1=1700 x2=1700 y1=334 y2=359
+line x1=1708 x2=1708 y1=334 y2=359
+line x1=1716 x2=1716 y1=334 y2=359
+line x1=1725 x2=1725 y1=334 y2=359
+line x1=1733 x2=1733 y1=334 y2=359
+line x1=1754 x2=1754 y1=334 y2=359
+line x1=1762 x2=1762 y1=334 y2=359
+line x1=1771 x2=1771 y1=334 y2=359
+line x1=1779 x2=1779 y1=334 y2=359
+line x1=1787 x2=1787 y1=334 y2=359
+line x1=1795 x2=1795 y1=334 y2=359
+line x1=1803 x2=1803 y1=334 y2=359
+line x1=1811 x2=1811 y1=334 y2=359
+line x1=1820 x2=1820 y1=334 y2=359
+line x1=1828 x2=1828 y1=334 y2=359
+line x1=1849 x2=1849 y1=334 y2=359
+line x1=1858 x2=1858 y1=334 y2=359
+line x1=1866 x2=1866 y1=334 y2=359
+line x1=1874 x2=1874 y1=334 y2=359
+line x1=1882 x2=1882 y1=334 y2=359
+line x1=1890 x2=1890 y1=334 y2=359
+line x1=1898 x2=1898 y1=334 y2=359
+line x1=1906 x2=1906 y1=334 y2=359
+line x1=1915 x2=1915 y1=334 y2=359
+line x1=1923 x2=1923 y1=334 y2=359
+line x1=1944 x2=1944 y1=334 y2=359
+line x1=1953 x2=1953 y1=334 y2=359
+line x1=1961 x2=1961 y1=334 y2=359
+line x1=1969 x2=1969 y1=334 y2=359
+line x1=1977 x2=1977 y1=334 y2=359
+line x1=1985 x2=1985 y1=334 y2=359
+line x1=1993 x2=1993 y1=334 y2=359
+line x1=2002 x2=2002 y1=334 y2=359
+line x1=2010 x2=2010 y1=334 y2=359
+line x1=2018 x2=2018 y1=334 y2=359
+line x1=2039 x2=2039 y1=334 y2=359
+line x1=2048 x2=2048 y1=334 y2=359
+line x1=2056 x2=2056 y1=334 y2=359
+line x1=2064 x2=2064 y1=334 y2=359
+line x1=2072 x2=2072 y1=334 y2=359
+line x1=2080 x2=2080 y1=334 y2=359
+line x1=2088 x2=2088 y1=334 y2=359
+line x1=2097 x2=2097 y1=334 y2=359
+line x1=2105 x2=2105 y1=334 y2=359
+line x1=2113 x2=2113 y1=334 y2=359
+clipPath
+rect height=259 width=502 x=173 y=167
+path d=M 229 359 A 267 267 0 0 1 505 287 fill=none
+path d=M 507 284 A 270 270 0 0 1 621 356 fill=none
+line style=stroke-width:6 x1=234 x2=215 y1=359 y2=340
+line x1=288 x2=274 y1=316 y2=293
+line x1=326 x2=316 y1=297 y2=272
+line x1=361 x2=355 y1=285 y2=259
+line x1=408 x2=407 y1=278 y2=251
+line x1=436 x2=438 y1=278 y2=251
+line x1=468 x2=472 y1=281 y2=255
+line x1=502 x2=510 y1=290 y2=264
+line x1=539 x2=551 y1=304 y2=280
+line x1=577 x2=593 y1=327 y2=305
+line x1=615 x2=634 y1=360 y2=341
+line x1=342 x2=334 y1=291 y2=265
+line x1=383 x2=379 y1=281 y2=254
+line x1=485 x2=489 y1=285 y2=265
+line x1=520 x2=528 y1=296 y2=277
+text text-anchor=start transform=rotate(-46.5 208 336) x=208 y=336 | 20
+text text-anchor=middle transform=rotate(-31.2 270 286) x=270 y=286 | 10
+text text-anchor=middle transform=rotate(-21.9 313 264) x=313 y=264 | 7
+text text-anchor=middle transform=rotate(-13.7 353 251) x=353 y=251 | 5
+text text-anchor=middle transform=rotate(-3.4 406 243) x=406 y=243 | 3
+text text-anchor=middle transform=rotate(2.7 438 243) x=438 y=243 | 2
+text text-anchor=middle transform=rotate(9.6 474 247) x=474 y=247 | 1
+text text-anchor=middle transform=rotate(17.3 513 256) x=513 y=256 | 0
+text text-anchor=middle transform=rotate(25.9 554 273) x=554 y=273 | 1
+text text-anchor=middle transform=rotate(35.6 598 298) x=598 y=298 | 2
+text text-anchor=end transform=rotate(46.5 640 336) x=640 y=336 | 3
+text dominant-baseline=central text-anchor=end x=222 y=375 | −
+text dominant-baseline=central text-anchor=start x=626 y=375 | +
+text dominant-baseline=text-before-edge text-anchor=middle x=424 y=387 | VU
+line x1=424 x2=218 y1=541 y2=346
+text style=font-size:38px text-anchor=middle x=424 y=479 | left
+clipPath
+rect height=259 width=496 x=707 y=167
+path d=M 760 359 A 267 267 0 0 1 1036 287 fill=none
+path d=M 1038 284 A 270 270 0 0 1 1152 356 fill=none
+line style=stroke-width:6 x1=765 x2=746 y1=359 y2=340
+line x1=819 x2=805 y1=316 y2=293
+line x1=857 x2=847 y1=297 y2=272
+line x1=892 x2=886 y1=285 y2=259
+line x1=939 x2=938 y1=278 y2=251
+line x1=967 x2=969 y1=278 y2=251
+line x1=999 x2=1003 y1=281 y2=255
+line x1=1033 x2=1041 y1=290 y2=264
+line x1=1070 x2=1082 y1=304 y2=280
+line x1=1108 x2=1124 y1=327 y2=305
+line x1=1146 x2=1165 y1=360 y2=341
+line x1=873 x2=865 y1=291 y2=265
+line x1=914 x2=910 y1=281 y2=254
+line x1=1016 x2=1020 y1=285 y2=265
+line x1=1051 x2=1059 y1=296 y2=277
+text text-anchor=start transform=rotate(-46.5 739 336) x=739 y=336 | 20
+text text-anchor=middle transform=rotate(-31.2 801 286) x=801 y=286 | 10
+text text-anchor=middle transform=rotate(-21.9 844 264) x=844 y=264 | 7
+text text-anchor=middle transform=rotate(-13.7 884 251) x=884 y=251 | 5
+text text-anchor=middle transform=rotate(-3.4 937 243) x=937 y=243 | 3
+text text-anchor=middle transform=rotate(2.7 969 243) x=969 y=243 | 2
+text text-anchor=middle transform=rotate(9.6 1005 247) x=1005 y=247 | 1
+text text-anchor=middle transform=rotate(17.3 1044 256) x=1044 y=256 | 0
+text text-anchor=middle transform=rotate(25.9 1085 273) x=1085 y=273 | 1
+text text-anchor=middle transform=rotate(35.6 1129 298) x=1129 y=298 | 2
+text text-anchor=end transform=rotate(46.5 1171 336) x=1171 y=336 | 3
+text dominant-baseline=central text-anchor=end x=753 y=375 | −
+text dominant-baseline=central text-anchor=start x=1157 y=375 | +
+text dominant-baseline=text-before-edge text-anchor=middle x=955 y=387 | VU
+line x1=955 x2=749 y1=541 y2=346
+text style=font-size:38px text-anchor=middle x=955 y=479 | right
+rect height=555 rx=22 ry=22 width=555 x=2426 y=86
+rect height=515 rx=17 ry=17 width=515 x=2446 y=106
+rect fill=url(#cutout) height=64 stroke=#0d0d10 stroke-width=2 width=131 x=2455 y=719
+rect fill=url(#btnMetal) height=52 stroke=#5a5b61 stroke-width=1.2 width=119 x=2461 y=725
+circle cx=2863 cy=754 fill=#1c1c20 r=43 stroke=#0d0d10 stroke-width=2
+circle cx=2863 cy=754 fill=url(#knobFace) r=39 stroke=#55565c stroke-width=1.5
+line stroke=#d7dbe0 stroke-linecap=round stroke-width=3 x1=2863 x2=2863 y1=754 y2=720
+text style=font-size:37px text-anchor=middle x=2518 y=685 | speaker
+text style=font-size:27px text-anchor=middle x=2502 y=709 | off
+text style=font-size:27px text-anchor=middle x=2570 y=709 | on
+text style=font-size:37px text-anchor=middle x=2811 y=682 | monitor
+text style=font-size:37px text-anchor=middle x=2931 y=682 | level
+text style=font-size:27px text-anchor=middle x=2802 y=816 | min
+text style=font-size:27px text-anchor=middle x=2919 y=816 | max
+text style=font-size:36px;font-weight:bold text-anchor=start x=108 y=60 | Compact Disc Player SL-P50

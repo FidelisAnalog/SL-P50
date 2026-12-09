@@ -1,0 +1,111 @@
+/* SL-P50P virtual player. Every rule is scoped to the mount (.slp50p) and every class starts with slp-,
+   so the player can sit inside another site's page. Layout follows the mount's width, not the window's.
+   The panels' own drawing styles live in the SVGs (scoped to #slp-tp and #slp-cp). */
+.slp50p{--slp-bg:#16181b;--slp-panel:#22262b;--slp-panel2:#2b3036;--slp-line:#3d444c;--slp-ink:#e6e8ea;--slp-dim:#9aa3ad;
+  --slp-led:#ff3b30;--slp-ledoff:#3a1512;--slp-ok:#4cd964;--slp-acc:#5aa9ff;--slp-amber:#e8961e;
+  display:block;container-type:inline-size;container-name:slp;background:var(--slp-bg);color:var(--slp-ink);
+  font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;text-align:left;letter-spacing:normal;word-spacing:normal;
+  text-transform:none;text-indent:0;text-shadow:none;white-space:normal}
+.slp50p *,.slp50p *::before,.slp50p *::after{box-sizing:border-box}
+/* A plain starting point for every element the bench uses, so a host page's own rules for buttons, tables,
+   spans, labels and so on do not reach in. The rules below build on this. */
+.slp50p :is(div,span,i,label,button,select,option,input,table,tbody,tr,th,td,canvas){margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+  font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;text-shadow:none;text-decoration:none;
+  min-width:0;min-height:0;max-width:none;max-height:none;float:none}
+
+/* ---------- form controls ---------- */
+.slp50p .slp-btn{font:inherit;color:var(--slp-ink);background:var(--slp-panel2);border:1px solid var(--slp-line);border-radius:4px;
+  padding:4px 9px;margin:0;cursor:pointer;width:auto;min-height:0;line-height:inherit;text-transform:none;letter-spacing:normal;box-shadow:none}
+.slp50p .slp-btn:hover{border-color:var(--slp-acc)}
+.slp50p .slp-btn.slp-on{background:#1d4f7f;border-color:var(--slp-acc)}
+.slp50p .slp-btn:disabled{opacity:.5;cursor:default}
+.slp50p .slp-in{font:inherit;color:var(--slp-ink);background:#15181b;border:1px solid var(--slp-line);border-radius:4px;padding:3px 6px;margin:0;
+  max-width:100%;min-height:0;line-height:inherit;box-shadow:none}
+.slp50p .slp-wide{width:100%}
+.slp50p .slp-mini{padding:1px 7px;margin-right:4px}
+.slp50p .slp-nowrap{white-space:nowrap}
+.slp50p .slp-chk{display:inline-flex;align-items:center;gap:4px;margin:0;font:inherit;color:inherit}
+.slp50p .slp-chk input{margin:0}
+
+/* ---------- the two panels, stacked, with the disc behind the door window ---------- */
+.slp50p .slp-stack{padding:12px 14px 0}
+/* ---------- strip under the player: power, run, speed; mode on the right ---------- */
+.slp50p .slp-runbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 2px 0}
+.slp50p .slp-runstat{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+/* a reading: dim label, plain value. Not a control, so no box round it */
+.slp50p .slp-stat{display:flex;gap:8px;align-items:baseline}
+/* a notice that is only there when something needs saying */
+.slp50p .slp-notice{padding:2px 8px;border-radius:4px;background:var(--slp-panel2);border:1px solid var(--slp-line)}
+.slp50p .slp-notice.slp-trap{background:#5a1512;border-color:#ff5148}
+.slp50p .slp-panels{position:relative;width:100%;border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5);line-height:0}
+.slp50p .slp-panels > svg{display:block;position:relative;z-index:1;width:100%;max-width:none;height:auto;margin:0;
+  font-weight:normal;font-style:normal;font-variant:normal;letter-spacing:normal;word-spacing:normal;text-transform:none}
+/* The disc turns inside a square. The wrap clips it, so the square's turning corners never add scrollable
+   overflow to .slp-panels (which would let a scroll-into-view shift the panel art inside its frame). */
+.slp50p .slp-discwrap{position:absolute;z-index:0;overflow:hidden;background:#0a0d11}
+.slp50p .slp-disc{position:absolute;left:0;width:100%;transform-origin:50% 50%;will-change:transform}
+.slp50p .slp-disc svg{display:block;width:100%;max-width:none;height:100%}
+/* only the controls take the pointer; the rest of the art lets it through */
+.slp50p .slp-panels svg *{pointer-events:none}
+.slp50p .slp-panels svg .slp-hit,.slp50p .slp-panels svg .slp-hit *{pointer-events:auto}
+.slp50p .slp-key,.slp50p .slp-push{cursor:pointer}
+.slp50p .slp-key.slp-down{filter:brightness(1.5)}
+.slp50p .slp-push.slp-on{filter:brightness(1.35)}
+.slp50p .slp-key:focus,.slp50p .slp-push:focus{outline:none}
+.slp50p .slp-key:focus-visible,.slp50p .slp-push:focus-visible{outline:4px solid var(--slp-acc);outline-offset:3px}
+.slp50p .slp-drag{touch-action:none}
+.slp50p #slp-jogDisc{cursor:grab}
+.slp50p #slp-faderKnob{cursor:ns-resize}
+.slp50p #slp-monKnob{cursor:ew-resize}
+.slp50p .slp-led{opacity:.12;transition:opacity .05s}
+.slp50p .slp-led.slp-on{opacity:1;filter:drop-shadow(0 0 6px var(--slp-amber))}
+
+/* ---------- bench ---------- */
+.slp50p .slp-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 14px 0}   /* no bottom padding: each card already leaves 12 px under it */
+/* One column: the two column wrappers dissolve and the cards are ordered disc, pickup, ROMs, fault, audio.
+   Two columns: as written in the page (disc, ROMs, fault on the left; pickup, audio on the right). */
+@container slp (max-width:1050px){
+  .slp50p .slp-wrap{grid-template-columns:1fr;row-gap:0}
+  .slp50p .slp-wrap > div{display:contents}
+  .slp50p .slp-card-disc{order:1} .slp50p .slp-card-pickup{order:2} .slp50p .slp-card-roms{order:3} .slp50p .slp-card-fault{order:4} .slp50p .slp-card-audio{order:5}
+}
+.slp50p .slp-wrap > div{min-width:0}
+.slp50p .slp-tabsarea{padding:0 14px 20px}
+.slp50p .slp-card{background:var(--slp-panel);border:1px solid var(--slp-line);border-radius:6px;padding:10px 12px;margin:0 0 12px}
+.slp50p .slp-card-h{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--slp-dim);margin:0 0 8px;font-weight:600}
+.slp50p .slp-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.slp50p .slp-gap{margin-top:8px}
+/* label column and control column */
+.slp50p .slp-form{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 12px;align-items:baseline}
+.slp50p .slp-field{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.slp50p .slp-field .slp-note{flex:1 1 220px}
+.slp50p .slp-lbl{color:var(--slp-dim);font-size:11px}
+.slp50p .slp-note{color:var(--slp-dim);font-size:12px}
+.slp50p .slp-err{color:#ff6259}
+.slp50p .slp-lamps{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px}
+.slp50p .slp-lamp{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--slp-dim)}
+.slp50p .slp-lamp i{width:10px;height:10px;border-radius:50%;background:var(--slp-ledoff);display:inline-block;border:1px solid #000}
+.slp50p .slp-lamp.slp-on{color:var(--slp-ink)}
+.slp50p .slp-lamp.slp-on i{background:var(--slp-ok);box-shadow:0 0 6px var(--slp-ok)}
+.slp50p .slp-pick{width:100%;max-width:none;height:auto;display:block;background:#101214;border:1px solid var(--slp-line);border-radius:4px}
+.slp50p .slp-table{display:table;border-collapse:collapse;border-spacing:0;width:100%;max-width:100%;min-width:0;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+.slp50p .slp-table td,.slp50p .slp-table th{min-width:0;border:1px solid var(--slp-line);padding:3px 6px;text-align:left;vertical-align:top;
+  font-size:12px;line-height:1.4;color:var(--slp-ink);background:transparent}
+.slp50p .slp-table th{background:var(--slp-panel2);font-weight:600}
+.slp50p .slp-mono,.slp50p .slp-pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+.slp50p .slp-pre{margin:0;white-space:pre-wrap;max-height:330px;overflow:auto;background:#121416;border:1px solid var(--slp-line);border-radius:4px;padding:6px;min-height:1.4em}
+.slp50p .slp-lines{white-space:pre-line}
+.slp50p .slp-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.slp50p .slp-pane{display:none}
+.slp50p .slp-pane.slp-on{display:block}
+.slp50p .slp-pass{color:var(--slp-ok);font-weight:600}
+.slp50p .slp-fail{color:#ff6259;font-weight:600}
+.slp50p .slp-kv{display:grid;grid-template-columns:150px 1fr;gap:2px 10px}
+.slp50p .slp-kv > div{min-width:0;white-space:pre-line}
+.slp50p .slp-kv > div:nth-child(odd){color:var(--slp-dim)}
+/* task states: fixed cells, name column then state column, as many across as fit */
+.slp50p .slp-kv > .slp-tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:1px 14px;white-space:nowrap}
+.slp50p .slp-task{display:grid;grid-template-columns:125px minmax(0,1fr)}
+.slp50p .slp-task.slp-on{color:var(--slp-acc)}
+/* last, so that it holds whatever display a class above gives */
+.slp50p [hidden]{display:none}

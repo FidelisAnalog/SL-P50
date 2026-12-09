@@ -1,0 +1,43 @@
+--- baseline
++++ now
+@@ -15,3 +14,0 @@
+-linearGradient x1=0 x2=0 y1=0 y2=1
+-stop offset=0 stop-color=#1b1b1f
+-stop offset=1 stop-color=#2a2a30
+@@ -28,3 +24,0 @@
+-linearGradient x1=0 x2=0 y1=0 y2=1
+-stop offset=0 stop-color=#ffb347
+-stop offset=1 stop-color=#e07c0a
+@@ -54,0 +49,2 @@
++clipPath
++path clip-rule=evenodd d=M 0 0 L 3056 0 L 3056 1198 L 0 1198 Z M 127 559 L 470.5 559 A 194 194 0 0 0 853.5 559 L 1197 559 L 1197 776 L 127 776 Z
+@@ -59 +54,0 @@
+-path d=M 127 559 L 470.5 559 A 194 194 0 0 0 853.5 559 L 1197 559 L 1197 776 L 127 776 Z fill=#39454f opacity=0.4
+@@ -90 +85 @@
+-rect fill=url(#amber) height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=281 y=1078
++rect fill=#e8961e height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=281 y=1078
+@@ -153,8 +148,8 @@
+-rect fill=#5a6168 height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1406.5 y=55
+-rect fill=#5a6168 height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1555.5 y=55
+-rect fill=#5a6168 height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1703.5 y=55
+-rect fill=#5a6168 height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1852.5 y=55
+-rect fill=#5a6168 height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1633 y=882
+-rect fill=#5a6168 height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1858 y=882
+-rect fill=url(#amber) height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=1828 y=649
+-rect fill=url(#amber) height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=1914 y=649
++rect fill=#e8961e height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1406.5 y=55
++rect fill=#e8961e height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1555.5 y=55
++rect fill=#e8961e height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1703.5 y=55
++rect fill=#e8961e height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1852.5 y=55
++rect fill=#e8961e height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1633 y=882
++rect fill=#e8961e height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1858 y=882
++rect fill=#e8961e height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=1828 y=649
++rect fill=#e8961e height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=1914 y=649
+@@ -191 +186 @@
+-rect fill=url(#amber) height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=2644 y=246
++rect fill=#e8961e height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=2644 y=246
+@@ -271 +266 @@
+-rect fill=#5a6168 height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=2612 y=877
++rect fill=#e8961e height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=2612 y=877
+@@ -278,0 +274 @@
++path d=M 127 559 L 470.5 559 A 194 194 0 0 0 853.5 559 L 1197 559 L 1197 776 L 127 776 Z fill=#243039 opacity=0.55

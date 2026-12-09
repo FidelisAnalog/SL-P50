@@ -1,0 +1,16 @@
+--- baseline
++++ now
+@@ -482,3 +482,3 @@
+-text dominant-baseline=central text-anchor=end x=222 y=375 | −
+-text dominant-baseline=central text-anchor=start x=626 y=375 | +
+-text dominant-baseline=text-before-edge text-anchor=middle x=424 y=387 | VU
++text text-anchor=end x=222 y=383.6 | −
++text text-anchor=start x=626 y=383.6 | +
++text text-anchor=middle x=424 y=417.6 | VU
+@@ -517,3 +517,3 @@
+-text dominant-baseline=central text-anchor=end x=753 y=375 | −
+-text dominant-baseline=central text-anchor=start x=1157 y=375 | +
+-text dominant-baseline=text-before-edge text-anchor=middle x=955 y=387 | VU
++text text-anchor=end x=753 y=383.6 | −
++text text-anchor=start x=1157 y=383.6 | +
++text text-anchor=middle x=955 y=417.6 | VU

@@ -1,0 +1,119 @@
+<div class="slp-stack">
+  <div class="slp-panels">
+    <div class="slp-discwrap" id="slp-discWrap"><div class="slp-disc" id="slp-discSpin" hidden><!--slp:disc--></div></div>
+    <!--slp:top-->
+    <!--slp:ctl-->
+  </div>
+  <div class="slp-runbar">
+    <button type="button" class="slp-btn" id="slp-bPower">Power cycle</button>
+    <button type="button" class="slp-btn slp-on" id="slp-bRun">Running</button>
+    <label class="slp-lbl" for="slp-speed">Speed</label>
+    <select class="slp-in" id="slp-speed"><option value="0.1">0.1x</option><option value="1" selected>1x real time</option><option value="4">4x</option><option value="20">20x</option></select>
+    <div class="slp-runstat"><span class="slp-notice" id="slp-sTrap" hidden></span><span class="slp-stat"><span class="slp-lbl">Mode</span><span id="slp-sMode"></span></span></div>
+  </div>
+</div>
+
+<div class="slp-wrap">
+<div>
+  <div class="slp-card slp-card-disc"><div class="slp-card-h">Disc and door</div>
+    <div class="slp-stat"><span class="slp-lbl">Holder</span><span id="slp-door"></span></div>
+    <div class="slp-row"><button type="button" class="slp-btn" id="slp-bLoad">Close with this disc</button><button type="button" class="slp-btn" id="slp-bEmpty">Close empty</button></div>
+    <div class="slp-note" id="slp-doorHint"></div>
+    <div class="slp-form slp-gap">
+      <label class="slp-lbl" for="slp-preset">Disc</label>
+      <select class="slp-in" id="slp-preset"></select>
+      <span class="slp-lbl">Disc image</span>
+      <div class="slp-field"><button type="button" class="slp-btn" id="slp-bImg">Choose files...</button><input type="file" id="slp-imgFiles" multiple accept=".cue,.bin,.img,.iso,.wav,.wave,.aif,.aiff,.aifc,.flac,.mp3,.m4a,.mp4,.aac,.ogg,.oga,.opus,audio/*" hidden>
+        <span class="slp-note" id="slp-imgStat">Nothing chosen. Choose a cue sheet together with every file it names, or sound files (WAV, AIFF, FLAC, MP3, M4A, Ogg) to make a disc of, one track each. A lone .iso loads as one data track.</span></div>
+      <span class="slp-lbl" id="slp-orderLbl" hidden>Tracks</span>
+      <div id="slp-orderBox" hidden><div class="slp-field"><button type="button" class="slp-btn" id="slp-orderToggle" aria-expanded="false">Show tracks</button><button type="button" class="slp-btn" id="slp-orderReset" hidden>Name order</button></div>
+        <table class="slp-table slp-gap" id="slp-orderList" hidden></table></div>
+      <label class="slp-lbl" for="slp-custom" id="slp-customLbl" hidden>Custom disc</label>
+      <div id="slp-customBox" hidden><input type="text" class="slp-in slp-wide" id="slp-custom" value="3:20, 3:00, 4:00 pre, 2:30, 5:00">
+        <div class="slp-note">track lengths m:ss with commas between; add "pre" or "data" after a length</div></div>
+    </div>
+  </div>
+  <div class="slp-card slp-card-roms"><div class="slp-card-h">Firmware ROMs</div>
+    <table class="slp-table"><tr><th style="width:60px">Socket</th><th style="width:90px">Address</th><th>Loaded</th><th style="width:190px">Change</th></tr>
+      <tr><td>IC705</td><td class="slp-mono">0000-1FFF</td><td id="slp-rom0n"></td><td><button type="button" class="slp-btn" data-romload="0">Load file...</button> <button type="button" class="slp-btn" data-romdef="0">Built-in</button></td></tr>
+      <tr><td>IC706</td><td class="slp-mono">2000-3FFF</td><td id="slp-rom1n"></td><td><button type="button" class="slp-btn" data-romload="1">Load file...</button> <button type="button" class="slp-btn" data-romdef="1">Built-in</button></td></tr></table>
+    <input type="file" id="slp-romFile" hidden>
+    <div class="slp-note slp-gap">Each socket takes an 8192-byte file. Loading or restoring one power-cycles the player. The self-test runs on whatever is loaded.</div>
+  </div>
+  <div class="slp-card slp-card-fault"><div class="slp-card-h">Fault injection and mechanism timing</div>
+    <div class="slp-row"><span class="slp-lbl">Bad subcode frames, percent</span><input type="number" class="slp-in" id="slp-fErr" value="0" min="0" max="100" style="width:60px">
+      <span class="slp-lbl">bad frames after each track jump</span><input type="number" class="slp-in" id="slp-fKick" value="0" min="0" max="10" style="width:50px"></div>
+    <div class="slp-row"><span class="slp-lbl">Traverse speed, tracks/s</span><input type="number" class="slp-in" id="slp-fTrav" value="6000" min="500" max="40000" style="width:80px">
+      <span class="slp-lbl">spin-up, s</span><input type="number" class="slp-in" id="slp-fSpin" value="1" min="0" max="10" step="0.1" style="width:60px">
+      <span class="slp-lbl">disc speed, m/s (next disc)</span><input type="number" class="slp-in" id="slp-fVel" value="1.25" min="1.2" max="1.4" step="0.01" style="width:64px"></div>
+  </div>
+</div>
+<div>
+  <div class="slp-card slp-card-pickup"><div class="slp-card-h">Pickup, spindle and subcode</div>
+    <canvas class="slp-pick" id="slp-pick" width="900" height="120"></canvas>
+    <div class="slp-note">Red marker: pickup. Yellow lines: inner and outer limit switches. Numbered blocks: tracks, by radius.</div>
+    <div class="slp-kv slp-mono slp-gap" id="slp-mech"></div>
+    <div class="slp-lamps">
+      <span class="slp-lamp" id="slp-M_inner"><i></i>inner limit (input 0)</span><span class="slp-lamp" id="slp-M_outer"><i></i>outer limit (input 1)</span>
+      <span class="slp-lamp" id="slp-M_door"><i></i>holder closed (input 2)</span><span class="slp-lamp" id="slp-M_ready"><i></i>ready (input 3)</span>
+      <span class="slp-lamp" id="slp-M_disc"><i></i>disc detected (input 4)</span><span class="slp-lamp" id="slp-M_tton"><i></i>TT ON spindle</span>
+      <span class="slp-lamp" id="slp-M_tron"><i></i>TR ON tracking</span><span class="slp-lamp" id="slp-M_fwd"><i></i>FWD</span>
+      <span class="slp-lamp" id="slp-M_rev"><i></i>REV</span><span class="slp-lamp" id="slp-M_sol"><i></i>SOL</span>
+    </div>
+  </div>
+  <div class="slp-card slp-card-audio"><div class="slp-card-h">Audio switching and AUTO SE</div>
+    <div class="slp-lamps">
+      <span class="slp-lamp" id="slp-S_line"><i></i>ON LINE (line out)</span><span class="slp-lamp" id="slp-S_mon"><i></i>MONITOR (monitor out)</span>
+      <span class="slp-lamp" id="slp-S_b4"><i></i>MUTE M line high (FA bit 4)</span><span class="slp-lamp" id="slp-S_emph"><i></i>EMPHA (de-emphasis)</span>
+      <span class="slp-lamp" id="slp-S_b6"><i></i>FA bit 6</span><span class="slp-lamp" id="slp-S_b7"><i></i>FA bit 7</span>
+      <span class="slp-lamp" id="slp-S_ase"><i></i>AUTO SE active</span><span class="slp-lamp" id="slp-S_out"><i></i>sound going out</span>
+    </div>
+    <div class="slp-row slp-gap"><span class="slp-lbl">Listen to</span>
+      <select class="slp-in" id="slp-listen"><option value="auto" selected>Follow the firmware: line out while ON LINE is on, otherwise the monitor speaker</option><option value="mon">Monitor speaker only</option><option value="line">Line out only</option></select></div>
+    <div class="slp-row"><label class="slp-chk"><input type="checkbox" id="slp-aseOn" checked> AUTO SE follows sound</label>
+      <button type="button" class="slp-btn" id="slp-bAse">Pulse AUTO SE now</button></div>
+    <div class="slp-row"><span class="slp-lbl">Disc image: sound means a peak above, dB</span><input type="number" class="slp-in" id="slp-aseDb" value="-50" min="-90" max="0" style="width:64px">
+      <span class="slp-lbl">Preset disc: silence at the start of each track, frames</span><input type="number" class="slp-in" id="slp-aseSil" value="30" min="0" max="750" style="width:64px"></div>
+    <div class="slp-row"><span class="slp-lbl">Other switches</span>
+      <label class="slp-chk"><input type="checkbox" data-sw="autoPause"> Auto pause (S701-4)</label>
+      <label class="slp-chk" title="K STB 5, K DATA 2: stored in 8188 bit 5, purpose unknown"><input type="checkbox" data-sw="s5"> sw5</label>
+      <label class="slp-chk" title="K STB 5, K DATA 3: stored in 8188 bit 6, purpose unknown"><input type="checkbox" data-sw="s6"> sw6</label>
+      <label class="slp-chk" title="K STB 5, K DATA 4: stored in 8188 bit 7, purpose unknown"><input type="checkbox" data-sw="s7"> sw7</label></div>
+  </div>
+</div>
+</div>
+
+<div class="slp-tabsarea">
+<div class="slp-card">
+  <div class="slp-tabs" id="slp-tabs">
+    <button type="button" class="slp-btn slp-on" data-tab="fw">Firmware state</button><button type="button" class="slp-btn" data-tab="log">Event log</button>
+    <button type="button" class="slp-btn" data-tab="fl">Display link messages</button><button type="button" class="slp-btn" data-tab="mem">Memory</button>
+    <button type="button" class="slp-btn" data-tab="bp">Breakpoints</button><button type="button" class="slp-btn" data-tab="test">Self-test</button>
+    <button type="button" class="slp-btn" data-tab="notes">What is modelled</button>
+  </div>
+  <div class="slp-pane slp-on" id="slp-p-fw"><div class="slp-kv slp-mono" id="slp-fw"></div></div>
+  <div class="slp-pane" id="slp-p-log"><div class="slp-note">Mechanism and audio events, newest first.</div><div class="slp-pre" id="slp-log"></div></div>
+  <div class="slp-pane" id="slp-p-fl"><div class="slp-note">Every message sent to the graphic display controller, newest first. First byte is the header; in the others the high digit is a position and the low digit the data.</div><div class="slp-pre" id="slp-flmsg"></div></div>
+  <div class="slp-pane" id="slp-p-mem"><div class="slp-row"><span class="slp-lbl">RAM from</span><input type="text" class="slp-in" id="slp-memAt" value="8130" style="width:70px"><span class="slp-lbl">(hex, 8000-87FF)</span></div><div class="slp-pre" id="slp-mem"></div></div>
+  <div class="slp-pane" id="slp-p-bp"><div class="slp-row"><span class="slp-lbl">Stop when the processor reaches</span><input type="text" class="slp-in" id="slp-bpAt" placeholder="hex address" style="width:110px"><select class="slp-in" id="slp-bpSym"></select><button type="button" class="slp-btn" id="slp-bpAdd">Add</button><button type="button" class="slp-btn" id="slp-bpClr">Clear all</button></div><div class="slp-mono slp-lines" id="slp-bpList"></div><div class="slp-note slp-gap">When a breakpoint is hit the player pauses. Press Running to continue.</div></div>
+  <div class="slp-pane" id="slp-p-test"><div class="slp-row"><button type="button" class="slp-btn" id="slp-bTest">Run self-test</button><span class="slp-note">Each test power-cycles a separate copy of the machine with the ROMs now in the sockets, drives it through the keys only, and checks the result. The player on this page keeps running.</span></div><div id="slp-tests"></div></div>
+  <div class="slp-pane" id="slp-p-notes">
+    <table class="slp-table"><tr><th style="width:210px">Part</th><th>How it is modelled</th><th style="width:230px">Basis</th></tr>
+      <tr><td>Panel and display layout</td><td>Arranged from photos of a production SL-P50: VU meters and monitor speaker on the display, the actual/track-start position scale, the track/index/min/sec/frame digits, the location keys with their lamps, slow/fast by the search key, the jog dial, and the fader with on-line stop and play.</td><td>Photos of the unit</td></tr>
+      <tr><td>VU meters</td><td>Read the programme level after de-emphasis and ahead of the fader, with VU ballistics (300 ms to 99%, about 1.5% overshoot); 0 VU = a full-scale sine. They show source level during monitor play too, and the fader does not move them.</td><td>Service manual block diagram; output-level spec +4/-20 dBm</td></tr>
+      <tr><td>Monitor level, fader, speaker switch</td><td>Monitor level and the speaker switch set the monitor-speaker output. The monitor level only turns down: fully clockwise, where it starts, is the level on-line play has with the fader on its 0 mark, and the knob covers 60 dB below that. The fader sets the line output and, with fader start on, raising it starts play. These are analog on the real unit and are not read by the firmware, except the fader-start contacts. "Listen to" under Audio switching picks which of the two outputs the browser plays.</td><td>Firmware reads only fader start; the rest set playback level here</td></tr>
+      <tr><td>Power-on needle flick, disc rotation</td><td>At power-on both VU needles flick to -8 and fall back. The disc in the door window turns at about a quarter of real speed so the motion can be seen. Neither comes from the firmware or the service manual.</td><td>Invented</td></tr>
+      <tr><td>cue indicator</td><td>Drawn in the glass but never lit. On the player it is not driven by the firmware: it is wired to pin 6 of the REMOTE 1 socket and lights when an external unit grounds that pin. Nothing is connected to that socket here.</td><td>Service manual, page 12 and the LED board schematic</td></tr>
+      <tr><td>Open, fader start and on-line lamps</td><td>Lit by the firmware, like the key lamps: three spare outputs of the display's LED chain. The on-line output lights both the lamp over the on-line play key and the legend in the glass.</td><td>Schematic: OPEN LED, FADER ST LED, ONLINE LED on connector CN754</td></tr>
+      <tr><td>Firmware</td><td>Two 8K ROM sockets at 0000-1FFF and 2000-3FFF, starting with the two dumps, unmodified. 2K RAM at 8000, filled with random bytes at each power cycle.</td><td>The two ROM reads, 0_1.BIN and 1_1.BIN</td></tr>
+      <tr><td>Processor</td><td>Z80 interpreter by Molly Howell (MIT licence), 4 MHz. DI blocks interrupts at once, as on the real chip; four read-only accessors added.</td><td>Third-party code, embedded</td></tr>
+      <tr><td>Disc image</td><td>Cue sheet with BINARY, MOTOROLA or WAVE files (44.1 kHz 16-bit stereo). Track starts, pregaps, index points, the pre-emphasis flag and data tracks come from the cue sheet. Files are read from disk as the pickup reaches them.</td><td>Cue sheet format</td></tr>
+      <tr><td>Disc made from sound files</td><td>Separate sound files become one track each, in file name order unless moved: two seconds before track 1, no gaps after, a last part-frame padded with silence. Each track keeps its file's sample rate and depth; nothing is converted to CD format. WAV and AIFF holding plain samples are read from disk as they play. Other kinds are decoded once by the browser at the rate their header gives. Up to 99 tracks and 74 minutes, each track at least 4 s, and a rate that 75 frames a second divides.</td><td>Not a real disc: a CD holds 44.1 kHz 16-bit only</td></tr>
+      <tr><td>Sound</td><td>The samples of the frame under the pickup (588 a channel on a CD; one seventy-fifth of a second of the file on a disc made from sound files), once per 1/75 s, passed only while the firmware has the path open and the output switched on. The output runs at the source's rate and reopens when that changes between tracks. De-emphasis is applied while EMPHA is on, then the level of the output being heard (monitor level or fader). With the fader on its 0 mark the line output is the image's samples unchanged. No DAC, analogue filter or error concealment. 1x speed only.</td><td>Firmware outputs</td></tr>
+      <tr><td>Subcode / geometry / pickup / switch inputs / AUTO SE</td><td>Subcode generated from the track layout; CLV spiral; pickup and mechanism timing invented and adjustable; switch inputs are what the firmware reacts to; AUTO SE fires when sound appears while the path is open.</td><td>CD standard, firmware, and inference</td></tr>
+      <tr><td>secondary track/time readout</td><td>The small "track / time" numbers in the glass show the digits the firmware sends over the display link (header 00 messages).</td><td>A reading of the display-link messages; the display controller chip is not modelled</td></tr>
+      <tr><td>Not modelled</td><td>Focus and tracking servo behaviour, port B6 bit 1, the fourth PIO, the display controller chip. FA bits 6 and 7 are shown but nothing reacts to them.</td><td>Outputs are shown, nothing reacts to them</td></tr>
+    </table>
+  </div>
+</div>
+</div>

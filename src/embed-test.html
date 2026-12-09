@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SL-P50P embed test: a host page that gets in the way</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This page stands in for a site the player is embedded in. Its styles are modelled on the Just the Docs
+     theme (element rules for headings, tables, lists, pre, buttons; an 800 px content column), and it uses,
+     for its own elements, ids and class names the player's earlier versions used. The player has to look
+     and work the same here as in the standalone file. test/browser-check.js compares the two. -->
+<style>
+*{box-sizing:border-box}
+html{font-size:14px;scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1rem;line-height:1.6;color:#e6e1e8;background:#27262b;letter-spacing:.02em}
+ol,ul,dl,pre,address,blockquote,table,div,hr,form,fieldset{margin-top:0}
+h1,h2,h3,h4,h5,h6{margin-top:0;margin-bottom:1em;font-weight:500;line-height:1.25;color:#f5f6fa;text-transform:uppercase}
+p{margin-top:1em;margin-bottom:1em}
+a{color:#2c84fa;text-decoration:none}
+code{font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:.75em;line-height:1.4;padding:.2em .15em;background:#31343f;border:1px solid #44434d;border-radius:4px}
+pre{margin:0 0 1em;padding:.75rem;background:#31343f;border-radius:4px;font-size:.75em}
+li{margin:.25em 0}
+img,svg{max-width:100%}
+table{display:block;width:100%;max-width:100%;border-collapse:separate;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 3px 10px rgba(0,0,0,.08);margin-bottom:1em}
+th,td{min-width:7.5rem;padding:.5rem .75rem;background-color:#302d36;border-bottom:1px solid rgba(68,67,77,.5);border-left:1px solid #44434d;font-size:.8em;text-align:center}
+th:first-of-type,td:first-of-type{border-left:0}
+tbody tr:last-of-type td{border-bottom:0;padding-bottom:.75rem}
+button,input,select,textarea{font-family:inherit;font-size:100%;line-height:1.15;margin:.25em;letter-spacing:.1em;text-transform:uppercase}
+button{padding:.6em 1.2em;border-radius:20px;border:2px solid #7253ed;background:#7253ed;color:#fff;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.5);min-height:40px}
+select{min-height:40px;border:2px solid #7253ed}
+label{display:block;font-weight:700;margin:.5em 0}
+canvas{max-width:50%;border:3px dashed #7253ed}
+span{letter-spacing:.05em}
+.main-content{max-width:800px;margin:0 auto;padding:2rem;line-height:1.6}
+.main-content h2{font-size:1.5rem;border-bottom:1px solid #44434d}
+.main-content table{margin-top:.5em}
+.main-content pre{margin-top:.5em}
+.main-content > :first-child{margin-top:0}
+/* names the player used before it was namespaced */
+#glass,#disc,#tabs,#log,#mem,#tests,#pick,#door,#speed{outline:2px solid #f0f;background:#402}
+.card,.row,.lbl,.note,.pill,.lamp,.on,.k,.pane,.tabs,.status,.wrap,.err,.kv,.mono{color:#f0f;border:2px dotted #f0f;display:block;font-size:20px}
+</style></head>
+<body>
+<div class="main-content">
+  <h1>Host page</h1>
+  <p>Everything on this page outside the player belongs to the host site. <a href="#">A link</a>, some <code>code</code>, and a table:</p>
+  <table><tbody><tr><th>Host</th><th>table</th></tr><tr><td>one</td><td>two</td></tr></tbody></table>
+  <div id="glass" class="card">host element with id "glass" and class "card"</div>
+  <div id="disc" class="row on">host element with id "disc"</div>
+  <div id="tabs" class="tabs"><button id="speed">Host button</button> <span id="door" class="pill">host pill</span></div>
+  <pre id="log">host pre with id "log"</pre>
+  <div id="mem" class="note lbl">host note</div><div id="tests" class="pane">host pane</div><canvas id="pick" width="60" height="20"></canvas>
+
+  <h2>The player</h2>
+  <link rel="stylesheet" href="sl-p50p.css">
+  <div id="slp50p"></div>
+  <script src="sl-p50p.js"></script>
+  <script>SLP50P.mount(document.getElementById('slp50p'));</script>
+
+  <h2>After the player</h2>
+  <p>Host content continues.</p>
+</div>
+</body></html>
