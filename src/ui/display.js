@@ -71,9 +71,8 @@ function makeDisplay(P) {
   }
 
   // ---- disc in the door window. It sits behind the control panel, centred on the hub.
-  // Shown when a disc is in and the holder is closed. SPIN sets how fast it turns: rad/s = SPIN / radius in metres.
-  // A real disc at 1.25 m/s would be 1.25 / radius; this is slowed to about a quarter so the motion can be seen (invented).
-  const SPIN = 0.30;
+  // Shown when a disc is in and the holder is closed. It turns at the disc's real rate: its linear speed over the radius
+  // under the pickup, so about 480 rpm at the inside of a 1.25 m/s disc and 205 rpm at the outside.
   const discEl = $('discSpin'); let discRot = 0, discShown = false;
   (function () {
     // The disc art is a square of this side, centred on the hub. Its backing (the wrap) is that square cut off at the
@@ -94,7 +93,7 @@ function makeDisplay(P) {
     needle(needles[0], sv !== null ? sv : (S ? S.vu.l : 0)); needle(needles[1], sv !== null ? sv : (S ? S.vu.r : 0));
     const show = !!(S && S.w.disc && W.doorClosed);
     if (show !== discShown) { discShown = show; discEl.hidden = !show; }
-    if (show && S.w.spindle) { discRot += SPIN / Math.max(0.02, W.r0 + W.pitch * W.n) * Math.min(0.1, gap); discEl.style.transform = 'rotate(' + discRot.toFixed(4) + 'rad)'; }
+    if (show && S.w.spindle) { discRot += W.v / Math.max(0.02, W.r0 + W.pitch * W.n) * Math.min(0.1, gap); discEl.style.transform = 'rotate(' + discRot.toFixed(4) + 'rad)'; }
   }
   return { draw: draw, animate: animate };
 }
