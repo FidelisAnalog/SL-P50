@@ -45,6 +45,9 @@
 .slp50p .slp-notice{padding:2px 8px;border-radius:4px;background:var(--slp-panel2);border:1px solid var(--slp-line)}
 .slp50p .slp-notice.slp-trap{background:#5a1512;border-color:#ff5148}
 .slp50p .slp-panels{position:relative;width:100%;border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5);line-height:0}
+/* The lettering on the panels is part of the drawing, not text to copy. Without this, dragging a knob or the fader in
+   Safari starts a text selection (cancelling the press is enough to stop that in Chrome, not in Safari). */
+.slp50p .slp-panels,.slp50p .slp-panels *{-webkit-user-select:none;user-select:none}
 .slp50p .slp-panels > svg{display:block;position:relative;z-index:1;width:100%;max-width:none;height:auto;margin:0;
   font-weight:normal;font-style:normal;font-variant:normal;letter-spacing:normal;word-spacing:normal;text-transform:none}
 /* The disc turns inside a square. The wrap clips it, so the square's turning corners never add scrollable
