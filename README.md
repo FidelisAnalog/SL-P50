@@ -77,7 +77,7 @@ No working player was available. What is here comes from the two ROM images, the
 - **The graphic display** is drawn from a reading of the messages the firmware sends, not from the display controller.
 - **The cue lamp** is never lit: on the player it is wired to the remote socket, and nothing is connected to it here.
 - **Three switch inputs** the firmware reads and two of its port outputs (FA bits 6 and 7) are shown but their purpose is not established.
-- **Invented for the page:** the VU needles' flick at power-on and the "2000s" position of the Meters switch. The meters are calibrated as the service manual sets them ("1980s"), which suits discs of the player's time; "2000s" makes them 9 dB less sensitive so discs mastered loud do not sit against the end stop.
+- **Invented for the page:** the VU needles' flick at power-on, and the "2000s" and "Auto" settings of Meters. The meters are calibrated as the service manual sets them ("1980s"), which suits discs of the player's time; "2000s" makes them 9 dB less sensitive so discs mastered loud do not sit against the end stop. "Auto", the default, measures each track's average level when the disc goes in and uses the 2000s scale for tracks averaging above -16 dBFS.
 - Not modelled: focus and tracking servos, the DAC and analogue filters, error concealment.
 
 The "What is modelled" tab in the player says the same in more detail.

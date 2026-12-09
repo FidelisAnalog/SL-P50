@@ -22,7 +22,7 @@ function bench() {
   const say = function (m) { self.onmessage({ data: m }); };
   say({ type: 'init', rom: new ArrayBuffer(16384), disc: null }); say({ type: 'sound', on: true });
   return {
-    say: say, IMG: vm.runInContext('SLP_IMAGE', ctx),
+    say: say, IMG: vm.runInContext('SLP_IMAGE', ctx), world: machine.world,
     feed: function (b) { machine.onAudio(Object.assign({ af: 0, pcm: null, rate: 0, open: true, mon: false, line: false, emph: false }, b)); },
     audio: function () { const a = posted.filter(function (m) { return m.type === 'audio'; }); posted.length = 0; return a; },
     vu: function () { posted.length = 0; now += 40; tick(); return posted.filter(function (m) { return m.type === 'snap'; }).pop().vu; }
@@ -76,8 +76,24 @@ const CD = bench().IMG.CD_AUDIO, RATE = CD.rate, LEN = CD.frameSamples;
   const hf = function (emph) { return function (k) { return { pcm: frame(LEN, k * LEN, sine(10000, RATE, 0.05)), rate: RATE, mon: true, emph: emph }; }; };
   const flat = toVU(run(bench(), 3, hf(false)).l), de = toVU(run(bench(), 3, hf(true)).l);
   check('VU taps after de-emphasis: 10 kHz reads about 7.6 dB lower with EMPHA on', Math.abs((flat - de) - 7.65) < 0.15, (flat - de).toFixed(2) + ' dB lower');
-  b = bench(); b.say({ type: 'vuTrim', db: -9 }); const backed = run(b, 3, fs1k);
-  check('Meters switch at "2000s": the same tone reads 9 dB lower', Math.abs(toVU(backed.l) + 14) < 0.05, toVU(backed.l).toFixed(3) + ' VU');
+  b = bench(); b.say({ type: 'vuMode', v: '2000s' }); const backed = run(b, 3, fs1k);
+  check('Meters at "2000s": the same tone reads 9 dB lower', Math.abs(toVU(backed.l) + 14) < 0.05 && backed.scale === '2000s', toVU(backed.l).toFixed(3) + ' VU');
+  { // Auto: a disc of three tracks, 4 s each from frame 150: a tone at -20 dB, one at -6 dB, and silence
+    const amp = [0.1, 0.5, 0], trk = function (af) { return Math.max(0, Math.min(2, Math.floor((af - 150) / 300))); };
+    const src = function (af) { return af < 150 || af >= 1050 ? null : frame(LEN, af * LEN, sine(1000, RATE, amp[trk(af)])); };
+    const disc = { tracks: [0, 1, 2].map(function (k) { return { no: k + 1, start: 150 + 300 * k, len: 300, pregap: k ? 0 : 150, data: false }; }), scanPcm: src, name: 'levels' };
+    const play = function (b, from, n) { let v; for (let k = 0; k < n; k++) b.feed({ af: from + k, pcm: src(from + k), rate: RATE, mon: true }); v = b.vu(); return v; };
+    b = bench(); b.world.disc = disc; b.world.discVer = 1; const first = b.vu();
+    const lv = first.levels || [], q = play(b, 150, 225), loud = play(b, 450, 225), back = play(b, 160, 225);
+    check('Auto: each track\'s average level is measured when the disc goes in', lv.length === 3 && Math.abs(lv[0] + 23.01) < 0.02 && Math.abs(lv[1] + 9.03) < 0.02 && lv[2] < -100, lv.map(function (x) { return x === null ? 'none' : x.toFixed(2); }).join(', ') + ' dBFS');
+    check('Auto: a track averaging under -16 dBFS is read on the 1980s scale, one over it on the 2000s scale, and back again',
+      q.scale === '1980s' && Math.abs(toVU(q.l) + 5) < 0.05 && loud.scale === '2000s' && Math.abs(toVU(loud.l) - 0) < 0.05 && back.scale === '1980s' && Math.abs(toVU(back.l) + 5) < 0.05,
+      'track 1: ' + q.scale + ', ' + toVU(q.l).toFixed(2) + ' VU; track 2: ' + loud.scale + ', ' + toVU(loud.l).toFixed(2) + ' VU; track 1 again: ' + back.scale + ', ' + toVU(back.l).toFixed(2) + ' VU');
+    b = bench(); b.say({ type: 'vuMode', v: '1980s' }); b.world.disc = disc; b.world.discVer = 1; b.vu(); const held = play(b, 450, 225);
+    check('Meters at "1980s": the loud track stays on the 1980s scale', held.scale === '1980s' && toVU(held.l) > 3, held.scale + ', ' + toVU(held.l).toFixed(2) + ' VU');
+    b = bench(); b.world.disc = disc; b.world.discVer = 1; b.vu(); play(b, 450, 225); b.world.disc = Object.assign({}, disc, { scanPcm: null }); b.world.discVer = 2; const fresh = b.vu();
+    check('Auto: a new disc starts on the 1980s scale', fresh.scale === '1980s', fresh.scale);
+  }
   b = bench(); run(b, 1, fs1k); b.say({ type: 'power' }); const z = b.vu();
   check('VU: power cycle returns the needles to rest', z.l === 0 && z.r === 0, JSON.stringify(z));
 }

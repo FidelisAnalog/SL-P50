@@ -18,9 +18,9 @@ function makeBench(P, audio, source) {
   $('speed').onchange = function () { audio.restart(); send({ type: 'speed', v: +$('speed').value }); };
   $('listen').onchange = function () { send({ type: 'listen', v: $('listen').value }); };
   // Meters: "1980s" is the service manual's calibration. "2000s" backs the meters off for discs mastered loud, which
-  // otherwise sit against the end stop. Not a control on the player.
-  const METERS_2000S_DB = -9;
-  $('vuMode').onchange = function () { send({ type: 'vuTrim', db: $('vuMode').value === '2000s' ? METERS_2000S_DB : 0 }); };
+  // otherwise sit against the end stop. "Auto" picks one of the two for each track from its average level (worker.js),
+  // and the control shows which is in use. Not a control on the player.
+  $('vuMode').onchange = function () { send({ type: 'vuMode', v: $('vuMode').value }); };
 
   // ---------------------------------------------------------------- discs
   const PRESETS = [
@@ -238,6 +238,7 @@ function makeBench(P, audio, source) {
     if (S.audio.on && audio.running()) outHold = 4; else if (outHold > 0) outHold--; lamp('S_out', outHold > 0);
     $('sMode').textContent = hx(md) + ': ' + (MODES[md & 0xF0] || '?');
     $('bRun').textContent = P.running ? 'Running' : 'Paused'; $('bRun').classList.toggle(ON, P.running);
+    const autoOpt = $('vuMode').options[0], autoTxt = $('vuMode').value === 'auto' ? 'Auto (' + S.vu.scale + ')' : 'Auto'; if (autoOpt.textContent !== autoTxt) autoOpt.textContent = autoTxt;
     const bp = !P.running && S.hit !== null, trap = $('sTrap');
     trap.hidden = !(S.trap || bp);
     if (S.trap) { trap.className = 'slp-notice slp-trap'; trap.textContent = 'PROCESSOR STOPPED: ' + S.trap.why + (S.trap.detail ? '. ' + S.trap.detail : ''); }

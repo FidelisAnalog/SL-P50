@@ -182,6 +182,30 @@ const SLP_IMAGE = (function () {
     };
   }
 
+  // Average level of each track, for the meters' Auto setting: the RMS of every sample of both channels from the track's
+  // start to its end, in dB below full scale (a full-scale sine is -3.01). Taken through a sample source of the disc's
+  // own kind (makePcm or makeFilePcm), so every disc is measured the same way; it must be a source of its own, not the
+  // one the player reads from, because a source keeps its place. tracks: [{ start, len, data }] in absolute frames.
+  // Returns a job. step(ms) measures for about that long (now() gives milliseconds) and returns true once every track
+  // is done. levels[k] is track k's level once known; null until then, and for a data track or one with no samples.
+  function levelScan(tracks, pcm, now) {
+    const levels = tracks.map(function () { return null; }); let k = 0, f = 0, sq = 0, n = 0;
+    return { levels: levels, step: function (ms) {
+      const t0 = now();
+      while (k < tracks.length) {
+        const t = tracks[k];
+        for (let i = 0; i < 64 && !t.data && f < t.len; i++, f++) {
+          const p = pcm(t.start + f); if (!p) continue;
+          let q = 0; for (let j = 0; j < p.length; j++) q += p[j] * p[j];
+          sq += p.BYTES_PER_ELEMENT === 4 ? q : q / 1073741824; n += p.length;      // 16-bit samples: full scale is 32768
+        }
+        if (t.data || f >= t.len) { levels[k] = n ? 10 * Math.log10(sq / n + 1e-18) : null; k++; f = 0; sq = 0; n = 0; }
+        if (now() - t0 >= ms) return k >= tracks.length;
+      }
+      return true;
+    } };
+  }
+
   // CD de-emphasis, 50 and 15 microseconds: one pole and one zero, gain 1 at DC, for samples at the given rate.
   // Pole and zero are fitted to the analogue curve; at 44.1 kHz the result is within 0.08 dB of it from 20 Hz to 20 kHz.
   // Only the 44.1 kHz fit exists so far; another rate needs its own pair added to DEEMPH.
@@ -197,6 +221,6 @@ const SLP_IMAGE = (function () {
     };
   }
   return { parseCue: parseCue, buildDisc: buildDisc, wavInfo: wavInfo, makePcm: makePcm, deemph: deemph, base: base, SECTOR: SECTOR, CD_AUDIO: CD_AUDIO,
-    LIMITS: LIMITS, checkDisc: checkDisc, discFromFiles: discFromFiles, fitFiles: fitFiles, makeFilePcm: makeFilePcm };
+    LIMITS: LIMITS, checkDisc: checkDisc, discFromFiles: discFromFiles, fitFiles: fitFiles, makeFilePcm: makeFilePcm, levelScan: levelScan };
 })();
 if (typeof module !== 'undefined') { module.exports = SLP_IMAGE; }

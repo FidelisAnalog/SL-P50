@@ -33,8 +33,21 @@
   // ballistics: second order, damping 0.75, natural frequency 12 rad/s, stepped once per frame. That gives 99% of a
   // suddenly applied steady level in about 300 ms with 1.5% overshoot (IEC 60268-17 / ANSI C16.5).
   const VU_REF = 18, VU_DT = 1 / 75, VU_Z = 0.75, VU_WN = 12.0, VU_LO = -20, VU_HI = 3;
-  let vuL = 0, vuR = 0, vvL = 0, vvR = 0, vuTrim = 0;                   // vuTrim: dB added to the reading; 0 is the manual's calibration
-  function vuFrac(meanSquare) { const vu = 10 * Math.log10(meanSquare + 1e-18) + VU_REF + vuTrim; return Math.max(0, Math.min(1.15, (vu - VU_LO) / (VU_HI - VU_LO))); }
+  // The Meters setting (not on the player). '1980s' is the calibration above. '2000s' makes the meters VU_2000S dB less
+  // sensitive, for discs mastered loud, which sit against the end stop otherwise. 'auto' picks one of the two for each
+  // track from the track's average level, measured from the samples when the disc goes in (SLP_IMAGE.levelScan):
+  // above VU_AUTO_AT dBFS RMS it is 2000s. Until a track's level is known the scale stays as it was; a new disc starts at 1980s.
+  const VU_2000S = 9, VU_AUTO_AT = -16;
+  let vuL = 0, vuR = 0, vvL = 0, vvR = 0, vuMode = 'auto', vuNow = '1980s', scan = null, scanVer = -1, scanDone = true, vuTrk = 0;
+  function vuScale(af) {                                                // settle which scale this frame is read on
+    if (vuMode !== 'auto') { vuNow = vuMode; return; }
+    const d = W.disc; if (!scan || !d) return;
+    const tr = d.tracks; if (vuTrk >= tr.length) vuTrk = 0;
+    while (vuTrk > 0 && af < tr[vuTrk].start) vuTrk--;                    // the frames ahead of a track's start count as that track
+    while (vuTrk + 1 < tr.length && af >= tr[vuTrk + 1].start) vuTrk++;
+    const lv = scan.levels[vuTrk]; if (lv !== null) vuNow = lv > VU_AUTO_AT ? '2000s' : '1980s';
+  }
+  function vuFrac(meanSquare) { const vu = 10 * Math.log10(meanSquare + 1e-18) + VU_REF - (vuNow === '2000s' ? VU_2000S : 0); return Math.max(0, Math.min(1.15, (vu - VU_LO) / (VU_HI - VU_LO))); }
   function vuReset() { vuL = vuR = vvL = vvR = 0; }
   function flush() {                                                   // send what is in the chunk, full or not
     if (chN && chAny) { const l = chN === CH ? chL : chL.slice(0, chN * fLen), r = chN === CH ? chR : chR.slice(0, chN * fLen); post({ type: 'audio', n: chN, rate: fRate, len: fLen, l: l, r: r }, [l.buffer, r.buffer]); }
@@ -52,6 +65,7 @@
       else for (let i = 0, k = 0; i < n; i++, k += 2) { sL[i] = p[k] / 32768; sR[i] = p[k + 1] / 32768; }
       if (b.emph) { if (!deOn) { if (!de || deRate !== rate) { de = SLP_IMAGE.deemph(rate); deRate = rate; } de.reset(); deOn = true; } de.run(sL, sR, 0, n); } else deOn = false;
       let sl = 0, sr = 0; for (let i = 0; i < n; i++) { sl += sL[i] * sL[i]; sr += sR[i] * sR[i]; }
+      vuScale(b.af);
       tgtL = vuFrac(sl / n); tgtR = vuFrac(sr / n);
     } else deOn = false;
     vvL += (VU_WN * VU_WN * (tgtL - vuL) - 2 * VU_Z * VU_WN * vvL) * VU_DT; vuL = Math.max(0, vuL + vvL * VU_DT);
@@ -90,7 +104,7 @@
       fa: M.ports.P601B.out, b6: M.ports.P713B.out, stats: M.stats,
       fl: { digits: W.fl.digits, trackBars: W.fl.trackBars, actual: W.fl.actual, start: W.fl.start, search: W.fl.search },
       w: { n: W.n, lastQ: W.lastQ, doorClosed: W.doorClosed, autoSE: W.autoSE, peak: W.peak, spindle: W.spindleOnAt >= 0, disc: !!W.disc },
-      log: pendLog, flm: pendFL, audio: { on: outOn, pk: outPk, rate: fRate, len: fLen }, vu: { l: vuL, r: vuR }
+      log: pendLog, flm: pendFL, audio: { on: outOn, pk: outPk, rate: fRate, len: fLen }, vu: { l: vuL, r: vuR, scale: vuNow, levels: scan && scanDone ? scan.levels : null }
     };
     pendLog = []; pendFL = []; outPk = 0;
     if (sentDisc !== (W.discVer || 0)) {
@@ -113,6 +127,9 @@
         if (performance.now() - t0 > 30) { if (debt > 0.1 * M.CLOCK) debt = 0; break; }
       }
     }
+    // a disc going in or out: start measuring its tracks' levels, a little on each pass so the player keeps running
+    if (scanVer !== (W.discVer || 0)) { scanVer = W.discVer || 0; const d = W.disc; scan = d && d.scanPcm ? SLP_IMAGE.levelScan(d.tracks, d.scanPcm, function () { return performance.now(); }) : null; scanDone = !scan; vuTrk = 0; if (vuMode === 'auto') vuNow = '1980s'; }
+    if (!scanDone) scanDone = scan.step(8);
     if (now - lastSnap >= 33) { lastSnap = now; post(snapshot()); }
     setTimeout(loop, 4);
   }
@@ -123,7 +140,8 @@
     let extra = { name: m.disc.name || '' };
     if (m.disc.files && frs && (m.disc.segs || m.disc.audio)) {   // a cue sheet's files, or loose sound files (as files on disk or as decoded blobs: both read the same way)
       const files = m.disc.files, read = function (k, off, n) { try { return new Uint8Array(frs.readAsArrayBuffer(files[k].slice(off, off + n))); } catch (e) { return null; } };
-      extra.pcm = m.disc.segs ? SLP_IMAGE.makePcm(m.disc.segs, read) : SLP_IMAGE.makeFilePcm(m.disc.audio, read);
+      const source = function () { return m.disc.segs ? SLP_IMAGE.makePcm(m.disc.segs, read) : SLP_IMAGE.makeFilePcm(m.disc.audio, read); };
+      extra.pcm = source(); extra.scanPcm = source();          // the second is for measuring the tracks' levels (the meters' Auto setting)
     }
     M.loadDisc(m.disc.tracks, m.disc.v, extra); M.setDoor(true);
   }
@@ -153,7 +171,7 @@
       case 'mon': monGain = m.v; break;
       case 'fader': faderGain = m.v; break;
       case 'speaker': speakerOn = !!m.on; break;
-      case 'vuTrim': vuTrim = +m.db || 0; break;
+      case 'vuMode': vuMode = (m.v === '1980s' || m.v === '2000s') ? m.v : 'auto'; if (vuMode !== 'auto') vuNow = vuMode; break;
       case 'sound': sound = !!m.on; chN = 0; chAny = false; break;
       case 'bp': M.breakpoints = {}; m.list.forEach(function (a) { M.breakpoints[a] = true; }); break;
       case 'rom': rom.set(new Uint8Array(m.bytes), m.slot * 0x2000); M.setRom(rom); M.reset(); vuReset(); hitPc = null; running = true; debt = 0; break;

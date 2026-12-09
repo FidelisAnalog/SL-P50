@@ -111,7 +111,7 @@ function SLP50P(Z80ctor, romBytes, opts) {
       const pg = tracks[i].pregap === undefined ? 150 : tracks[i].pregap;
       f += pg; tr.push({ no: tracks[i].no || (i + 1), start: f, pregap: pg, len: tracks[i].len, pre: !!tracks[i].pre, data: !!tracks[i].data, idx: (tracks[i].idx || []).slice() }); f += tracks[i].len;
     }
-    const d = { tracks: tr, leadOut: f, end: f + W.leadOutSec * 75, toc: [], pcm: (extra && extra.pcm) || null, name: (extra && extra.name) || '' };
+    const d = { tracks: tr, leadOut: f, end: f + W.leadOutSec * 75, toc: [], pcm: (extra && extra.pcm) || null, scanPcm: (extra && extra.scanPcm) || null, name: (extra && extra.name) || '' };
     tr.forEach(function (t) { d.toc.push({ point: bcd(t.no), p: msf(t.start), ctl: (t.pre ? 0x10 : 0) | (t.data ? 0x40 : 0) }); });
     d.toc.push({ point: 0xA0, p: [bcd(tr[0].no), 0, 0], ctl: 0 });
     d.toc.push({ point: 0xA1, p: [bcd(tr[tr.length - 1].no), 0, 0], ctl: 0 });
