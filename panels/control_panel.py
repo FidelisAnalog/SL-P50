@@ -176,7 +176,7 @@ def render(logo_svg):
         lin('knobGrad', [(0, '#5a5b63'), (1, '#303036')]),
         lin('wellGrad', [(0, '#232327'), (1, '#2d2d32')]),
         lin('railGrad', [(0, '#4c4c52'), (1, '#48484e')]),               # the level rail: one tone, near enough
-        lin('slopeGrad', [(0.78, '#35353a'), (1, '#2c2c31')]),           # the sloped part: its top edge is 0.78 of the way down the outline
+        lin('slopeGrad', [(0.78, '#39393e'), (1, '#313136')]),           # the sloped part: its top edge is 0.78 of the way down the outline
         lin('doorFace', [(0, '#3a3b41'), (1, '#2c2c32')]),
         lin('glassGrad', [(0, '#101216'), (1, '#05060a')]),
         lin('slotGrad', [(0, '#0a0a0c'), (0.5, '#1c1c20'), (1, '#0a0a0c')], x2=1, y2=0),

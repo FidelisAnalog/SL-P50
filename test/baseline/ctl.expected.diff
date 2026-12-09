@@ -9,8 +9,8 @@
 +stop offset=0 stop-color=#4c4c52
 +stop offset=1 stop-color=#48484e
 +linearGradient x1=0 x2=0 y1=0 y2=1
-+stop offset=0.78 stop-color=#35353a
-+stop offset=1 stop-color=#2c2c31
++stop offset=0.78 stop-color=#39393e
++stop offset=1 stop-color=#313136
 @@ -28,3 +27,0 @@
 -linearGradient x1=0 x2=0 y1=0 y2=1
 -stop offset=0 stop-color=#ffb347
