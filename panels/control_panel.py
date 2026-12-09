@@ -136,10 +136,21 @@ def render(logo_svg):
     E('</g>')
     T(2767, 100, 'dB', 34, anchor='end')
 
-    # ===== on-line: the raised surround (one shape: under the on-line keys and up the right of the fader), key wells, keys =====
-    E(f'<path d="M {2932+OX} 43 L {2932+OX} 903 Q {2932+OX} 933 {2902+OX} 933 L {2748+OX} 933 Q {2735+OX} 933 {2735+OX} 920 '
-      f'L {2735+OX} 823 Q {2735+OX} 810 {2722+OX} 810 L {2312+OX} 810 Q {2299+OX} 810 {2299+OX} 822 L {2300+OX} 1024 L {2928+OX} 1024 '
-      f'Q {2988+OX} 1024 {2988+OX} 964 L {2988+OX} 43 Z" fill="{G("raisedGrad")}" stroke="#17171b" stroke-width="2"/>')
+    # ===== on-line: the raised surround, key wells, keys =====
+    # One outline, three surfaces, all standing above the panel (heights from the player, as JP describes them):
+    #   the rectangle round the two keys slopes: 3-4 mm proud along its top edge, 1-2 mm along its bottom edge, and that
+    #     surface carries on to the right, under the end of the rail;
+    #   the long rail up the right of the fader is level and nearly 10 mm proud;
+    #   the short dark band across the rail's lower end is the drop from the one height to the other.
+    # Shaded so that higher is lighter: the rail lightest and even, the sloped part a little lighter than the panel beside
+    # it at its top edge and nearly the panel's shade at its bottom edge, and darker than the key faces throughout.
+    surround = (f'M {2932+OX} 43 L {2932+OX} 903 Q {2932+OX} 933 {2902+OX} 933 L {2748+OX} 933 Q {2735+OX} 933 {2735+OX} 920 '
+                f'L {2735+OX} 823 Q {2735+OX} 810 {2722+OX} 810 L {2312+OX} 810 Q {2299+OX} 810 {2299+OX} 822 L {2300+OX} 1024 L {2928+OX} 1024 '
+                f'Q {2988+OX} 1024 {2988+OX} 964 L {2988+OX} 43 Z')
+    E(f'<path d="{surround}" fill="{G("slopeGrad")}"/>')
+    E(f'<rect x="{2932+OX}" y="43" width="56" height="854" fill="{G("railGrad")}"/>')
+    E(f'<rect x="{2932+OX}" y="897" width="56" height="21" fill="#141417"/>')
+    E(f'<path d="{surround}" fill="none" stroke="#17171b" stroke-width="2"/>')
     E(f'<path d="{rtop(2322,856,155,145,5)}" fill="{G("wellGrad")}" stroke="#17171b" stroke-width="1.5"/>')
     E(f'<path d="{rtop(2554,854,155,145,5)}" fill="{G("wellGrad")}" stroke="#17171b" stroke-width="1.5"/>')
     for kdef in ONLINE_KEYS: key(*kdef)
@@ -164,7 +175,8 @@ def render(logo_svg):
         lin('keyFace', [(0, '#43434a'), (1, '#3a3a40')]),
         lin('knobGrad', [(0, '#5a5b63'), (1, '#303036')]),
         lin('wellGrad', [(0, '#232327'), (1, '#2d2d32')]),
-        lin('raisedGrad', [(0, '#4a4a50'), (1, '#3a3a3f')]),             # raised: its foot is the shade of the panel's top edge (panelBg), lighter going up
+        lin('railGrad', [(0, '#4c4c52'), (1, '#48484e')]),               # the level rail: one tone, near enough
+        lin('slopeGrad', [(0.78, '#35353a'), (1, '#2c2c31')]),           # the sloped part: its top edge is 0.78 of the way down the outline
         lin('doorFace', [(0, '#3a3b41'), (1, '#2c2c32')]),
         lin('glassGrad', [(0, '#101216'), (1, '#05060a')]),
         lin('slotGrad', [(0, '#0a0a0c'), (0.5, '#1c1c20'), (1, '#0a0a0c')], x2=1, y2=0),

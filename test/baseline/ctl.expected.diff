@@ -1,26 +1,29 @@
 --- baseline
 +++ now
-@@ -13,5 +13,2 @@
+@@ -13,5 +13,5 @@
 -stop offset=0 stop-color=#242428
 -stop offset=1 stop-color=#2e2e34
 -linearGradient x1=0 x2=0 y1=0 y2=1
 -stop offset=0 stop-color=#1b1b1f
 -stop offset=1 stop-color=#2a2a30
-+stop offset=0 stop-color=#4a4a50
-+stop offset=1 stop-color=#3a3a3f
-@@ -28,3 +24,0 @@
++stop offset=0 stop-color=#4c4c52
++stop offset=1 stop-color=#48484e
++linearGradient x1=0 x2=0 y1=0 y2=1
++stop offset=0.78 stop-color=#35353a
++stop offset=1 stop-color=#2c2c31
+@@ -28,3 +27,0 @@
 -linearGradient x1=0 x2=0 y1=0 y2=1
 -stop offset=0 stop-color=#ffb347
 -stop offset=1 stop-color=#e07c0a
-@@ -54,0 +49,2 @@
+@@ -54,0 +52,2 @@
 +clipPath
 +path clip-rule=evenodd d=M 0 0 L 3056 0 L 3056 1198 L 0 1198 Z M 127 559 L 470.5 559 A 194 194 0 0 0 853.5 559 L 1197 559 L 1197 776 L 127 776 Z
-@@ -59 +54,0 @@
+@@ -59 +57,0 @@
 -path d=M 127 559 L 470.5 559 A 194 194 0 0 0 853.5 559 L 1197 559 L 1197 776 L 127 776 Z fill=#39454f opacity=0.4
-@@ -90 +85 @@
+@@ -90 +88 @@
 -rect fill=url(#amber) height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=281 y=1078
 +rect fill=#e8961e height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=281 y=1078
-@@ -153,8 +148,8 @@
+@@ -153,8 +151,8 @@
 -rect fill=#5a6168 height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1406.5 y=55
 -rect fill=#5a6168 height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1555.5 y=55
 -rect fill=#5a6168 height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1703.5 y=55
@@ -37,14 +40,17 @@
 +rect fill=#e8961e height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=1858 y=882
 +rect fill=#e8961e height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=1828 y=649
 +rect fill=#e8961e height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=1914 y=649
-@@ -191 +186 @@
+@@ -191 +189 @@
 -rect fill=url(#amber) height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=2644 y=246
 +rect fill=#e8961e height=16 rx=2 stroke=#7a4a05 stroke-width=1 width=40 x=2644 y=246
-@@ -262 +257 @@
+@@ -262 +260,4 @@
 -path d=M 2950 43 L 2950 903 Q 2950 933 2920 933 L 2766 933 Q 2753 933 2753 920 L 2753 823 Q 2753 810 2740 810 L 2330 810 Q 2317 810 2317 822 L 2318 1024 L 2946 1024 Q 3006 1024 3006 964 L 3006 43 Z fill=url(#recessGrad) stroke=#17171b stroke-width=2
-+path d=M 2950 43 L 2950 903 Q 2950 933 2920 933 L 2766 933 Q 2753 933 2753 920 L 2753 823 Q 2753 810 2740 810 L 2330 810 Q 2317 810 2317 822 L 2318 1024 L 2946 1024 Q 3006 1024 3006 964 L 3006 43 Z fill=url(#raisedGrad) stroke=#17171b stroke-width=2
-@@ -271 +266 @@
++path d=M 2950 43 L 2950 903 Q 2950 933 2920 933 L 2766 933 Q 2753 933 2753 920 L 2753 823 Q 2753 810 2740 810 L 2330 810 Q 2317 810 2317 822 L 2318 1024 L 2946 1024 Q 3006 1024 3006 964 L 3006 43 Z fill=url(#slopeGrad)
++rect fill=url(#railGrad) height=854 width=56 x=2950 y=43
++rect fill=#141417 height=21 width=56 x=2950 y=897
++path d=M 2950 43 L 2950 903 Q 2950 933 2920 933 L 2766 933 Q 2753 933 2753 920 L 2753 823 Q 2753 810 2740 810 L 2330 810 Q 2317 810 2317 822 L 2318 1024 L 2946 1024 Q 3006 1024 3006 964 L 3006 43 Z fill=none stroke=#17171b stroke-width=2
+@@ -271 +272 @@
 -rect fill=#5a6168 height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=2612 y=877
 +rect fill=#e8961e height=8 rx=2 stroke=#2a2d30 stroke-width=1 width=71 x=2612 y=877
-@@ -278,0 +274 @@
+@@ -278,0 +280 @@
 +path d=M 127 559 L 470.5 559 A 194 194 0 0 0 853.5 559 L 1197 559 L 1197 776 L 127 776 Z fill=#243039 opacity=0.55
