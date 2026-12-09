@@ -39,6 +39,8 @@
 .slp50p .slp-runstat{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 /* a reading: dim label, plain value. Not a control, so no box round it */
 .slp50p .slp-stat{display:flex;gap:8px;align-items:baseline}
+/* the label keeps its own width; a long value wraps beside it and never squeezes it */
+.slp50p .slp-stat > .slp-lbl{flex:none;white-space:nowrap}
 /* a notice that is only there when something needs saying */
 .slp50p .slp-notice{padding:2px 8px;border-radius:4px;background:var(--slp-panel2);border:1px solid var(--slp-line)}
 .slp50p .slp-notice.slp-trap{background:#5a1512;border-color:#ff5148}
