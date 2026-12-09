@@ -2,8 +2,6 @@
 
 A web page that runs the control firmware of a prototype Technics SL-P50P professional CD player on emulated hardware, behind a drawing of the player's front panel. The keys, jog dial, fader and lamps on the page are wired to the firmware the way the player's were. It loads disc images and sound files and plays them through the browser, gated by the lines the firmware drives.
 
-It is a bench for the firmware, not a model of the player's sound.
-
 ## Use it
 
 Open `dist/standalone/SL-P50 Virtual Player.html` in a browser. It is one file with everything inside it: no server, no network requests. Click once inside the player to start sound.
@@ -87,7 +85,7 @@ Seen in testing and not explained: on a disc close to 74 minutes, a short last t
 
 ## Not checked
 
-Only Chrome was used. Safari and Firefox, touch devices, and listening by ear were not checked. Which sound formats and sample rates decode depends on the browser.
+Only Chrome was used. Safari, Firefox and touch devices were not checked. Which sound formats and sample rates decode depends on the browser.
 
 ## Licences
 
