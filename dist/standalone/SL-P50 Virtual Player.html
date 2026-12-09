@@ -1007,6 +1007,13 @@ function makeBench(P, audio, source) {
   const mech = grid($('mech'), ['Disc', 'Pickup', 'Subcode now', 'Counts', 'Port B6 / FA', 'Sound']);
   const fw = grid($('fw'), ['Uptime', 'Processor', 'Mode / command', 'Tasks', 'Current position 8137', 'Working location 813F', 'Start location 8154', 'Saved position 8189',
     'Flags 8180 mechanism', 'Flags 8185 errors', 'Contents in RAM', 'Display bytes 8536']);
+  // Text for a box that is redrawn on every update (the log, the display messages, the RAM dump). It is written only when
+  // it has changed, and then into the text node already there. Giving such a box a new text node on every update, about
+  // 30 times a second, made Safari fight the page's own scrolling while that tab was showing.
+  function put(el, text) {
+    const n = el.firstChild;
+    if (n && n.nodeType === 3 && !n.nextSibling) { if (n.nodeValue !== text) n.nodeValue = text; } else el.textContent = text;
+  }
   // tasks: one fixed cell each, name then state, so a state changing length moves nothing. The task the scheduler is in is marked.
   const taskCells = (function () {
     const host = fw.cell('Tasks'); host.className = 'slp-tasks';
@@ -1045,9 +1052,9 @@ function makeBench(P, audio, source) {
       let toc = ''; for (let i = 0; i < 100 && m[0x8000 + i] !== 0xFF; i++) toc += (i + 1) + '=' + hx(m[0x8000 + i]) + ':' + hx(m[0x8064 + i]) + ':' + hx(m[0x80C8 + i]) + ' ';
       fw('Contents in RAM', 'first ' + hx(m[0x812C]) + ' last ' + hx(m[0x812F]) + ' lead-out ' + hx(m[0x8132]) + ':' + hx(m[0x8133]) + ':' + hx(m[0x8134]) + '\n' + (toc || 'empty'));
       fw('Display bytes 8536', rec(0x8536, 11));
-    } else if (tab === 'log') { $('log').textContent = M.log.slice(-200).map(function (e) { return (e.t / M.CLOCK).toFixed(3).padStart(9) + ' s  ' + e.kind.padEnd(6) + e.text; }).reverse().join('\n'); }
-    else if (tab === 'fl') { $('flmsg').textContent = W.fl.msgs.slice(-120).map(function (e) { return (e.t / M.CLOCK).toFixed(3).padStart(9) + ' s  ' + e.hex; }).reverse().join('\n'); }
-    else if (tab === 'mem') { let a = parseInt($('memAt').value, 16); if (isNaN(a)) a = 0x8000; a = Math.max(0x8000, Math.min(0x8700, a & 0xFFF0)); let s = ''; for (let r = 0; r < 16; r++) { s += hx(a + r * 16, 4) + '  '; for (let i = 0; i < 16; i++) s += hx(mem[a + r * 16 + i]) + ' '; s += '\n'; } $('mem').textContent = s; }
+    } else if (tab === 'log') { put($('log'), M.log.slice(-200).map(function (e) { return (e.t / M.CLOCK).toFixed(3).padStart(9) + ' s  ' + e.kind.padEnd(6) + e.text; }).reverse().join('\n')); }
+    else if (tab === 'fl') { put($('flmsg'), W.fl.msgs.slice(-120).map(function (e) { return (e.t / M.CLOCK).toFixed(3).padStart(9) + ' s  ' + e.hex; }).reverse().join('\n')); }
+    else if (tab === 'mem') { let a = parseInt($('memAt').value, 16); if (isNaN(a)) a = 0x8000; a = Math.max(0x8000, Math.min(0x8700, a & 0xFFF0)); let s = ''; for (let r = 0; r < 16; r++) { s += hx(a + r * 16, 4) + '  '; for (let i = 0; i < 16; i++) s += hx(mem[a + r * 16 + i]) + ' '; s += '\n'; } put($('mem'), s); }
   }
 
   // ---------------------------------------------------------------- breakpoints
