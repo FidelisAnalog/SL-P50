@@ -65,15 +65,15 @@ const CD = bench().IMG.CD_AUDIO, RATE = CD.rate, LEN = CD.frameSamples;
 }
 { // VU meter
   const run = function (b, secs, blk) { const n = Math.round(secs * 75); let last; for (let k = 0; k < n; k++) { b.feed(blk(k)); last = b.vu(); } return last; };
-  const fs1k = function (k) { return { pcm: frame(LEN, k * LEN, sine(1000, RATE, 1)), rate: RATE, mon: true }; };
+  const fs1k = function (k) { return { pcm: frame(LEN, k * LEN, sine(1000, RATE, 0.1)), rate: RATE, mon: true }; };   // the alignment tone: 1 kHz at -20 dB
   let b = bench(); const steady = run(b, 3, fs1k);
-  check('VU: a full-scale sine reads 0 VU', Math.abs(toVU(steady.l)) < 0.05 && Math.abs(toVU(steady.r)) < 0.05, toVU(steady.l).toFixed(3) + ' VU');
+  check('VU calibration: a 1 kHz tone at -20 dB reads -5, as the service manual sets it', Math.abs(toVU(steady.l) + 5) < 0.05 && Math.abs(toVU(steady.r) + 5) < 0.05, toVU(steady.l).toFixed(3) + ' VU');
   b = bench(); let t99 = null, peak = 0; for (let k = 0; k < 150; k++) { b.feed(fs1k(k)); const v = b.vu().l; if (t99 === null && v >= 0.99 * steady.l) t99 = (k + 1) / 75; if (v > peak) peak = v; }
   const over = (peak / steady.l - 1) * 100;
   check('VU ballistics: 99% of a suddenly applied level in about 300 ms, about 1.5% overshoot', Math.abs(t99 - 0.3) <= 0.02 && over > 1 && over < 2, (t99 * 1000).toFixed(0) + ' ms, ' + over.toFixed(2) + '% overshoot');
   b = bench(); b.say({ type: 'listen', v: 'line' }); b.say({ type: 'fader', v: 0.05 }); const low = run(b, 3, function (k) { return Object.assign(fs1k(k), { mon: false, line: true }); });
   check('VU taps ahead of the fader: fader at -26 dB does not move it', Math.abs(toVU(low.l) - toVU(steady.l)) < 0.01, toVU(low.l).toFixed(3) + ' VU');
-  const hf = function (emph) { return function (k) { return { pcm: frame(LEN, k * LEN, sine(10000, RATE, 0.5)), rate: RATE, mon: true, emph: emph }; }; };
+  const hf = function (emph) { return function (k) { return { pcm: frame(LEN, k * LEN, sine(10000, RATE, 0.05)), rate: RATE, mon: true, emph: emph }; }; };
   const flat = toVU(run(bench(), 3, hf(false)).l), de = toVU(run(bench(), 3, hf(true)).l);
   check('VU taps after de-emphasis: 10 kHz reads about 7.6 dB lower with EMPHA on', Math.abs((flat - de) - 7.65) < 0.15, (flat - de).toFixed(2) + ' dB lower');
   b = bench(); run(b, 1, fs1k); b.say({ type: 'power' }); const z = b.vu();
@@ -108,8 +108,8 @@ const CD = bench().IMG.CD_AUDIO, RATE = CD.rate, LEN = CD.frameSamples;
   const f = frame(len, 0, sine(1000, rate, 0.5)); for (let k = 0; k < 4; k++) b.feed({ pcm: f, rate: rate, line: true });
   const a = b.audio(); let wrong = 0; if (a[0] && a[0].l) for (let i = 0; i < len; i++) if (a[0].l[i] !== f[2 * i] / 32768) wrong++;
   check('A source at 48 kHz (640 samples a frame) passes through with its own rate and length', a.length === 1 && a[0].rate === rate && a[0].len === len && a[0].l.length === 4 * len && wrong === 0, JSON.stringify(a.map(function (m) { return { n: m.n, rate: m.rate, len: m.len, samples: m.l && m.l.length }; })) + ', ' + wrong + ' samples differ');
-  const full = frame(len, 0, sine(1000, rate, 1)); let v; for (let k = 0; k < 225; k++) { b.feed({ pcm: full, rate: rate, line: true }); v = b.vu(); }
-  check('VU at 48 kHz: a full-scale sine still reads 0 VU', Math.abs(toVU(v.l)) < 0.05, toVU(v.l).toFixed(3) + ' VU');
+  const full = frame(len, 0, sine(1000, rate, 0.1)); let v; for (let k = 0; k < 225; k++) { b.feed({ pcm: full, rate: rate, line: true }); v = b.vu(); }
+  check('VU at 48 kHz: the -20 dB tone still reads -5', Math.abs(toVU(v.l) + 5) < 0.05, toVU(v.l).toFixed(3) + ' VU');
   b.feed({ pcm: frame(LEN, 0, sine(1000, RATE, 0.5)), rate: RATE, line: true }); const sw = b.audio();
   check('A change of rate mid-stream closes the chunk and starts a new one', sw.length >= 1 && sw[0].rate === rate && sw.every(function (m) { return m.n * m.len === (m.l ? m.l.length : m.n * m.len); }), JSON.stringify(sw.map(function (m) { return { n: m.n, rate: m.rate, len: m.len }; })));
   let err = ''; try { b.IMG.deemph(48000); } catch (e) { err = e.message; }
@@ -121,7 +121,7 @@ const CD = bench().IMG.CD_AUDIO, RATE = CD.rate, LEN = CD.frameSamples;
   for (let k = 0; k < 4; k++) b.feed({ pcm: f, rate: rate, line: true });
   const a = b.audio(); let wrong = 0; if (a[0] && a[0].l) for (let i = 0; i < len; i++) if (a[0].l[i] !== f[2 * i] || a[0].r[i] !== f[2 * i + 1]) wrong++;
   check('Float frames at 96 kHz (1280 a frame, 24-bit values) pass through unchanged at gain 1', a.length === 1 && a[0].rate === rate && a[0].len === len && wrong === 0, JSON.stringify(a.map(function (m) { return { n: m.n, rate: m.rate, len: m.len }; })) + ', ' + wrong + ' samples differ');
-  const full = new Float32Array(len * 2); let v; for (let k = 0; k < 225; k++) { for (let i = 0; i < len; i++) full[2 * i] = full[2 * i + 1] = Math.sin(2 * Math.PI * 1000 * (k * len + i) / rate); b.feed({ pcm: full, rate: rate, line: true }); v = b.vu(); }
-  check('VU from float frames: a full-scale sine reads 0 VU', Math.abs(toVU(v.l)) < 0.05, toVU(v.l).toFixed(3) + ' VU');
+  const full = new Float32Array(len * 2); let v; for (let k = 0; k < 225; k++) { for (let i = 0; i < len; i++) full[2 * i] = full[2 * i + 1] = 0.1 * Math.sin(2 * Math.PI * 1000 * (k * len + i) / rate); b.feed({ pcm: full, rate: rate, line: true }); v = b.vu(); }
+  check('VU from float frames: the -20 dB tone reads -5', Math.abs(toVU(v.l) + 5) < 0.05, toVU(v.l).toFixed(3) + ' VU');
 }
 console.log(pass + ' of ' + (pass + fail) + ' passed'); process.exit(fail ? 1 : 0);

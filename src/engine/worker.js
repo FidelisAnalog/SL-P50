@@ -27,13 +27,14 @@
   let sL = new Float32Array(fLen), sR = new Float32Array(fLen);       // one frame, after de-emphasis
   let de = null, deRate = 0, deOn = false;
   let monGain = 0.8, faderGain = 1, speakerOn = true, gPrev = -1;     // gPrev: gain at the end of the last audible frame, -1 if it was silent
-  // VU meters. 0 VU is the level of a full-scale sine (RMS 3.01 dB below full scale), so VU = RMS in dBFS + 3.
+  // VU meters, calibrated as the service manual's alignment sets them: a 1 kHz tone at -20 dB reads -5. So 0 VU is a tone
+  // 15 dB below full scale, which is an RMS level of -18 dBFS, and VU = RMS in dBFS + VU_REF.
   // What the page gets is the needle position as a fraction of the scale from -20 VU (0) to +3 VU (1), after the
   // ballistics: second order, damping 0.75, natural frequency 12 rad/s, stepped once per frame. That gives 99% of a
   // suddenly applied steady level in about 300 ms with 1.5% overshoot (IEC 60268-17 / ANSI C16.5).
-  const VU_DT = 1 / 75, VU_Z = 0.75, VU_WN = 12.0, VU_LO = -20, VU_HI = 3;
+  const VU_REF = 18, VU_DT = 1 / 75, VU_Z = 0.75, VU_WN = 12.0, VU_LO = -20, VU_HI = 3;
   let vuL = 0, vuR = 0, vvL = 0, vvR = 0;
-  function vuFrac(meanSquare) { const vu = 10 * Math.log10(meanSquare + 1e-18) + 3; return Math.max(0, Math.min(1.15, (vu - VU_LO) / (VU_HI - VU_LO))); }
+  function vuFrac(meanSquare) { const vu = 10 * Math.log10(meanSquare + 1e-18) + VU_REF; return Math.max(0, Math.min(1.15, (vu - VU_LO) / (VU_HI - VU_LO))); }
   function vuReset() { vuL = vuR = vvL = vvR = 0; }
   function flush() {                                                   // send what is in the chunk, full or not
     if (chN && chAny) { const l = chN === CH ? chL : chL.slice(0, chN * fLen), r = chN === CH ? chR : chR.slice(0, chN * fLen); post({ type: 'audio', n: chN, rate: fRate, len: fLen, l: l, r: r }, [l.buffer, r.buffer]); }
