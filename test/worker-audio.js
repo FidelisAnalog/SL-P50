@@ -76,6 +76,8 @@ const CD = bench().IMG.CD_AUDIO, RATE = CD.rate, LEN = CD.frameSamples;
   const hf = function (emph) { return function (k) { return { pcm: frame(LEN, k * LEN, sine(10000, RATE, 0.05)), rate: RATE, mon: true, emph: emph }; }; };
   const flat = toVU(run(bench(), 3, hf(false)).l), de = toVU(run(bench(), 3, hf(true)).l);
   check('VU taps after de-emphasis: 10 kHz reads about 7.6 dB lower with EMPHA on', Math.abs((flat - de) - 7.65) < 0.15, (flat - de).toFixed(2) + ' dB lower');
+  b = bench(); b.say({ type: 'vuTrim', db: -12 }); const backed = run(b, 3, fs1k);
+  check('Meters switch at "2000s": the same tone reads 12 dB lower', Math.abs(toVU(backed.l) + 17) < 0.05, toVU(backed.l).toFixed(3) + ' VU');
   b = bench(); run(b, 1, fs1k); b.say({ type: 'power' }); const z = b.vu();
   check('VU: power cycle returns the needles to rest', z.l === 0 && z.r === 0, JSON.stringify(z));
 }

@@ -33,8 +33,8 @@
   // ballistics: second order, damping 0.75, natural frequency 12 rad/s, stepped once per frame. That gives 99% of a
   // suddenly applied steady level in about 300 ms with 1.5% overshoot (IEC 60268-17 / ANSI C16.5).
   const VU_REF = 18, VU_DT = 1 / 75, VU_Z = 0.75, VU_WN = 12.0, VU_LO = -20, VU_HI = 3;
-  let vuL = 0, vuR = 0, vvL = 0, vvR = 0;
-  function vuFrac(meanSquare) { const vu = 10 * Math.log10(meanSquare + 1e-18) + VU_REF; return Math.max(0, Math.min(1.15, (vu - VU_LO) / (VU_HI - VU_LO))); }
+  let vuL = 0, vuR = 0, vvL = 0, vvR = 0, vuTrim = 0;                   // vuTrim: dB added to the reading; 0 is the manual's calibration
+  function vuFrac(meanSquare) { const vu = 10 * Math.log10(meanSquare + 1e-18) + VU_REF + vuTrim; return Math.max(0, Math.min(1.15, (vu - VU_LO) / (VU_HI - VU_LO))); }
   function vuReset() { vuL = vuR = vvL = vvR = 0; }
   function flush() {                                                   // send what is in the chunk, full or not
     if (chN && chAny) { const l = chN === CH ? chL : chL.slice(0, chN * fLen), r = chN === CH ? chR : chR.slice(0, chN * fLen); post({ type: 'audio', n: chN, rate: fRate, len: fLen, l: l, r: r }, [l.buffer, r.buffer]); }
@@ -153,6 +153,7 @@
       case 'mon': monGain = m.v; break;
       case 'fader': faderGain = m.v; break;
       case 'speaker': speakerOn = !!m.on; break;
+      case 'vuTrim': vuTrim = +m.db || 0; break;
       case 'sound': sound = !!m.on; chN = 0; chAny = false; break;
       case 'bp': M.breakpoints = {}; m.list.forEach(function (a) { M.breakpoints[a] = true; }); break;
       case 'rom': rom.set(new Uint8Array(m.bytes), m.slot * 0x2000); M.setRom(rom); M.reset(); vuReset(); hitPc = null; running = true; debt = 0; break;

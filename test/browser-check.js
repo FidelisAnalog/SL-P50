@@ -109,9 +109,9 @@ function styleSignature() {
     const q = function (s) { return document.querySelector(s); }, box = function (s) { return q(s).getBoundingClientRect(); };
     const bar = q('.slp-runbar'), has = function (id) { return bar.contains(document.getElementById(id)); };
     return { gone: !q('.slp-topbar') && !q('#slp-bStep') && !q('#slp-bSound') && !q('#slp-sTime'), first: q('.slp50p').firstElementChild.className,
-      inStrip: has('slp-bPower') && has('slp-bRun') && has('slp-speed') && has('slp-sMode'), below: box('.slp-runbar').top >= box('.slp-panels').bottom, above: box('.slp-runbar').bottom <= box('.slp-wrap').top, mode: q('#slp-sMode').textContent };
+      inStrip: has('slp-bPower') && has('slp-bRun') && has('slp-speed') && has('slp-vuMode') && has('slp-sMode'), below: box('.slp-runbar').top >= box('.slp-panels').bottom, above: box('.slp-runbar').bottom <= box('.slp-wrap').top, mode: q('#slp-sMode').textContent };
   });
-  check('Layout: no top bar, Step or Sound button; Power, Run, Speed and Mode sit under the player and above the cards', lay.gone && lay.first === 'slp-stack' && lay.inStrip && lay.below && lay.above && lay.mode === '30: stop', JSON.stringify(lay));
+  check('Layout: no top bar, Step or Sound button; Power, Run, Speed, Meters and Mode sit under the player and above the cards', lay.gone && lay.first === 'slp-stack' && lay.inStrip && lay.below && lay.above && lay.mode === '30: stop', JSON.stringify(lay));
   const up = function () { return p.evaluate(function () { const c = document.getElementById('slp-fw').children; return [c[0].textContent, c[1].textContent]; }); };
   const u1 = await up(); await sleep(700); const u2 = await up();
   check('Firmware state: the first row is Uptime, and it advances', u1[0] === 'Uptime' && / s$/.test(u1[1]) && parseFloat(u2[1]) > parseFloat(u1[1]), u1.join(' ') + ' -> ' + u2[1]);
