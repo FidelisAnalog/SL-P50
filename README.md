@@ -16,7 +16,7 @@ Under the player is a bench: disc and door, pickup position, audio switching, fa
 - a lone `.iso`, loaded as one data track;
 - sound files (WAV, AIFF, FLAC, MP3, M4A, Ogg), which become a disc of one track each.
 
-A disc made from sound files keeps each file's sample rate and bit depth; nothing is converted to CD format. Limits: 99 tracks, 74 minutes, each track at least 4 seconds, and a sample rate that 75 frames a second divides. The order is by file name and can be changed on the card. Files are read in the browser and never leave the computer.
+A disc made from sound files keeps each file's sample rate and bit depth; nothing is converted to CD format. Limits: 99 tracks, 74 minutes, each track at least 4 seconds, and a sample rate that 75 frames a second divides. If the files chosen run past 74 minutes, they are taken in order until one does not fit; that one and those after it are left off and named on the card. The order is by file name and can be changed on the card. Files are read in the browser and never leave the computer.
 
 ## Build
 

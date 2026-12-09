@@ -61,6 +61,7 @@ function makeBench(P, audio, source) {
     if (image.kind === 'files') { const kinds = image.items.map(function (x) { return x.what + ', ' + x.how; }).filter(function (x, i, a) { return a.indexOf(x) === i; }); s += ' ' + kinds.join('; ') + '.'; }
     if (image.notes.length) s += ' ' + image.notes.join('; ') + '.';
     if (image.skipped.length) s += ' Skipped: ' + image.skipped.join(', ') + '.';
+    if (image.left && image.left.length) s += ' Left off, no room within ' + mmss(SLP_IMAGE.LIMITS.frames) + ': ' + image.left.join(', ') + '.';
     return s;
   }
   let picking = 0;

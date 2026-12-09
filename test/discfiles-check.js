@@ -62,6 +62,15 @@ function source(infos) { const d = IMG.discFromFiles(infos.map(entry)), fds = in
   const swapped = source([I['hires.wav'], I['multi 01.wav']]), p0 = swapped.pcm(150);
   check('Order: the same files the other way round renumber and start accordingly', swapped.d.tracks[0].len === 450 && swapped.d.audio[1].start === 600 && p0.rate === 96000 && p0[1] * 8388608 === hi.R(0), 'track 1 is ' + swapped.d.tracks[0].len + ' frames at ' + p0.rate + ' Hz; track 2 starts at frame ' + swapped.d.audio[1].start);
 
+  // ---- more files than fit: the first that does not fit and all after it are left off
+  const mn = 44100 * 4 * 60, nm = function (n, m) { return Object.assign({}, entry(I['multi 01.wav']), { name: n, bytes: m * mn }); };
+  const fit = IMG.fitFiles([nm('a', 30), nm('b', 30), nm('c', 20), nm('d', 5)]), fitD = IMG.discFromFiles(fit.keep);
+  const exact = IMG.fitFiles([nm('a', 37), Object.assign(nm('b', 37), { bytes: 37 * mn - 2 * 44100 * 4 }), nm('c', 1)]), none = IMG.fitFiles([nm('long', 80), nm('b', 3)]);
+  check('More than 74:00 of files: taken in order until one does not fit; that one and all after it are left off',
+    fit.keep.map(function (f) { return f.name; }).join() === 'a,b' && fit.left.map(function (f) { return f.name; }).join() === 'c,d' && fitD.frames === 150 + 60 * 4500 &&
+    exact.keep.length === 2 && exact.left.length === 1 && none.keep.length === 0 && none.left.length === 2,
+    '30 + 30 + 20 + 5 min: kept ' + fit.keep.map(function (f) { return f.name; }).join(', ') + '; left off ' + fit.left.map(function (f) { return f.name; }).join(', ') + '\n       exactly 74:00 then one more: kept ' + exact.keep.length + ', left off ' + exact.left.length + '\n       a first file of 80 min: kept ' + none.keep.length);
+
   // ---- what is refused, and why
   const e = function (f) { try { f(); return 'accepted'; } catch (x) { return x.message; } }, base = entry(I['multi 01.wav']), with_ = function (o) { return Object.assign({}, base, o); };
   const min = 44100 * 4 * 60, refusals = {

@@ -54,14 +54,20 @@ function makeDiscSource() {
     const sound = files.filter(function (f) { return SLP_AUDIOFILE.kind(f.name); }).sort(function (a, b) { return SLP_AUDIOFILE.byName(a.name, b.name); });
     if (!sound.length) throw new Error('no cue sheet and no sound files in the selection');
     if (sound.length > SLP_IMAGE.LIMITS.tracks) throw new Error(sound.length + ' sound files; the player takes up to ' + SLP_IMAGE.LIMITS.tracks + ' tracks');
-    const items = [];
-    for (let k = 0; k < sound.length; k++) { progress('Reading ' + (k + 1) + ' of ' + sound.length + ': ' + sound[k].name); items.push(await take(sound[k])); }
-    return layout({ kind: 'files', name: items.length === 1 ? items[0].name : items[0].name + ' + ' + (items.length - 1) + ' more', items: items, byName: items.slice(), sound: true, notes: [],
+    // Files are taken in order until the disc is full. The first that does not fit and all after it are left off, and not read.
+    const items = []; let left = [];
+    for (let k = 0; k < sound.length; k++) {
+      progress('Reading ' + (k + 1) + ' of ' + sound.length + ': ' + sound[k].name); const it = await take(sound[k]);
+      if (SLP_IMAGE.fitFiles(items.concat([it])).left.length) { left = sound.slice(k).map(function (f) { return f.name; }); break; }
+      items.push(it);
+    }
+    if (!items.length) throw new Error('"' + sound[0].name + '" is too long for a disc on its own; the player takes up to ' + SLP_IMAGE.LIMITS.frames / 4500 + ' minutes');
+    return layout({ kind: 'files', name: items.length === 1 ? items[0].name : items[0].name + ' + ' + (items.length - 1) + ' more', items: items, byName: items.slice(), sound: true, notes: [], left: left,
       skipped: files.filter(function (f) { return !SLP_AUDIOFILE.kind(f.name); }).map(function (f) { return f.name; }) });
   }
 
   return {
-    // the selection -> Promise of an image: { kind, name, tracks, frames, sound, notes, skipped, files, and segs (cue) or audio and items (loose files) }
+    // the selection -> Promise of an image: { kind, name, tracks, frames, sound, notes, skipped, files, and segs (cue) or audio, items and left (loose files) }
     choose: function (list, progress) {
       const files = Array.prototype.slice.call(list), cueF = files.find(function (f) { return /\.cue$/i.test(f.name); });
       if (cueF) return fromCue(cueF, files.filter(function (f) { return f !== cueF; }));

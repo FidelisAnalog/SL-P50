@@ -128,13 +128,24 @@ const SLP_IMAGE = (function () {
   // list: [{ name, rate, channels, bits, float, bigEndian, offset, bytes }]  (where the file's plain samples are and what they are)
   // returns { tracks: what M.loadDisc takes, audio: what makeFilePcm takes, frames: where the lead-out starts }
   // Layout as burning software makes it: two seconds before track 1, no gaps after. A last part-frame is padded with silence.
+  // how many frames one such file fills. Throws with the reason if the player cannot take the file at all.
+  function fileFrames(f) {
+    if (f.channels !== 1 && f.channels !== 2) throw new Error('"' + f.name + '" has ' + f.channels + ' channels; one or two is what the player takes');
+    if (!f.rate || f.rate % 75) throw new Error('"' + f.name + '" is at ' + f.rate + ' Hz; the player runs at 75 frames a second, which does not divide that rate');
+    return Math.ceil(f.bytes / (f.channels * (f.bits >> 3)) / (f.rate / 75));
+  }
+  // The files of a list that fit on one disc, in the order given. Files are taken until one would carry the disc past
+  // LIMITS.frames; that one and every one after it are left off. Returns { keep, left }.
+  function fitFiles(list) {
+    let at = 150, k = 0;
+    for (; k < list.length; k++) { const n = fileFrames(list[k]); if (at + n > LIMITS.frames) break; at += n; }
+    return { keep: list.slice(0, k), left: list.slice(k) };
+  }
   function discFromFiles(list) {
     if (!list.length) throw new Error('no sound files');
     const tracks = [], audio = []; let at = 150;
     list.forEach(function (f, k) {
-      if (f.channels !== 1 && f.channels !== 2) throw new Error('"' + f.name + '" has ' + f.channels + ' channels; one or two is what the player takes');
-      if (!f.rate || f.rate % 75) throw new Error('"' + f.name + '" is at ' + f.rate + ' Hz; the player runs at 75 frames a second, which does not divide that rate');
-      const spf = f.rate / 75, n = Math.ceil(f.bytes / (f.channels * (f.bits >> 3)) / spf);
+      const n = fileFrames(f), spf = f.rate / 75;
       tracks.push({ no: k + 1, len: n, pregap: k ? 0 : 150, pre: false, data: false, idx: [] });
       audio.push({ start: at, frames: n, file: k, rate: f.rate, spf: spf, channels: f.channels, bits: f.bits, float: !!f.float, bigEndian: !!f.bigEndian, offset: f.offset, bytes: f.bytes });
       at += n;
@@ -186,6 +197,6 @@ const SLP_IMAGE = (function () {
     };
   }
   return { parseCue: parseCue, buildDisc: buildDisc, wavInfo: wavInfo, makePcm: makePcm, deemph: deemph, base: base, SECTOR: SECTOR, CD_AUDIO: CD_AUDIO,
-    LIMITS: LIMITS, checkDisc: checkDisc, discFromFiles: discFromFiles, makeFilePcm: makeFilePcm };
+    LIMITS: LIMITS, checkDisc: checkDisc, discFromFiles: discFromFiles, fitFiles: fitFiles, makeFilePcm: makeFilePcm };
 })();
 if (typeof module !== 'undefined') { module.exports = SLP_IMAGE; }
