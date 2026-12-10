@@ -71,9 +71,21 @@ function makeDisplay(P) {
   }
 
   // ---- disc in the door window. It sits behind the control panel, centred on the hub.
-  // Shown when a disc is in and the holder is closed. It turns at the disc's real rate: its linear speed over the radius
-  // under the pickup, so about 480 rpm at the inside of a 1.25 m/s disc and 205 rpm at the outside.
-  const discEl = $('discSpin'); let discRot = 0, discShown = false;
+  // Shown when a disc is in and the holder is closed. It turns at the rate of a 1.25 m/s disc at the pickup's position:
+  // its linear speed over the radius under the pickup, about 480 rpm at the start and 205 rpm at the end of a 74 minute disc.
+  // It takes SPIN_UP seconds to reach that rate after the spindle goes on and SPIN_DOWN to stop after it goes off. SPIN_DOWN
+  // is inside the 0.52 s the firmware waits (at 27BC) between switching the spindle off and firing the door plunger, so the
+  // disc is always still when the holder opens.
+  //
+  // Smear: a screen frame is a still picture, and a row of still pictures 20 to 48 degrees apart strobes. A real disc at
+  // speed is a blur. So each frame shows the disc spread over the angle it turned in that frame: SMEAR copies of the art,
+  // fanned evenly over that angle, stacked with opacities 1, 1/2, 1/3 ... so that each counts equally. Consecutive frames
+  // then join up. The copies are mixed as light, not as screen values, by the two filters the disc drawing carries: each
+  // copy through "light", the stack through "screen". A disc that is not turning is one sharp copy.
+  //
+  // The drawing holds every label design, each in a group marked data-d. One is shown; which one is tossed for each time a disc goes in.
+  const SMEAR = 24, SPIN_UP = 1.0, SPIN_DOWN = 0.5, TAU = 2 * Math.PI;
+  const discEl = $('discSpin'), discMix = $('discMix'), discCopies = []; let discRot = 0, discShown = false, discSmear = false, discFrac = 0, discFor = null, discArt = [], discNames = [];
   (function () {
     // The disc art is a square of this side, centred on the hub. Its backing (the wrap) is that square cut off at the
     // top of the control panel, so nothing of it lies behind the display panel where the seam between the two could show it.
@@ -81,7 +93,20 @@ function makeDisplay(P) {
     const top = Math.max(0, w.hubY - side / 2), cut = top - (w.hubY - side / 2), high = side - cut, ws = $('discWrap').style, ds = discEl.style;
     ws.left = pct((w.hubX - side / 2) / G.ctl.w); ws.top = pct((G.top.h + top) / H); ws.width = pct(side / G.ctl.w); ws.height = pct(high / H);
     ds.top = pct(-cut / high); ds.height = pct(side / high);
+    // The filters are named here and not in the style sheet: a url() in a separate style sheet would point into that file.
+    discMix.style.filter = 'url(#' + $('dc-screen').id + ')'; ds.filter = 'url(#' + $('dc-light').id + ')';
+    for (let k = 1; k < SMEAR; k++) {
+      const c = discEl.cloneNode(true), defs = c.querySelector('defs'); c.removeAttribute('id'); c.hidden = true;
+      if (defs) defs.remove();                                   // the first copy's gradient, clip, logo and filters serve them all
+      c.style.opacity = (1 / (k + 1)).toFixed(5); discMix.appendChild(c); discCopies.push(c);
+    }
+    discArt = Array.prototype.slice.call(discMix.querySelectorAll('g[data-d]'));
+    discArt.forEach(function (g) { const n = g.getAttribute('data-d'); if (discNames.indexOf(n) < 0) discNames.push(n); });
+    discToss();
   })();
+  function discToss() { const name = discNames[Math.floor(Math.random() * discNames.length)]; discEl.setAttribute('data-design', name);
+    for (let k = 0; k < discArt.length; k++) discArt[k].style.display = discArt[k].getAttribute('data-d') === name ? '' : 'none'; }
+  function discSmearShow(on) { if (on === discSmear) return; discSmear = on; for (let k = 0; k < discCopies.length; k++) discCopies[k].hidden = !on; }
 
   let lastT = performance.now();
   function animate(now) {
@@ -91,9 +116,19 @@ function makeDisplay(P) {
     prevMode = mode;
     const sv = surgeStep(dt);
     needle(needles[0], sv !== null ? sv : (S ? S.vu.l : 0)); needle(needles[1], sv !== null ? sv : (S ? S.vu.r : 0));
+    if (W.disc && W.disc !== discFor) { discFor = W.disc; discToss(); }   // a disc has gone in (the holder is open, so the change is not seen)
     const show = !!(S && S.w.disc && W.doorClosed);
-    if (show !== discShown) { discShown = show; discEl.hidden = !show; }
-    if (show && S.w.spindle) { discRot += W.v / Math.max(0.02, W.r0 + W.pitch * W.n) * Math.min(0.1, gap); discEl.style.transform = 'rotate(' + discRot.toFixed(4) + 'rad)'; }
+    if (show !== discShown) { discShown = show; discEl.hidden = !show; if (!show) discFrac = 0; }
+    if (!show) discSmearShow(false);
+    else if (gap > 0) {                                          // paused: the last frame's picture stays
+      discFrac = S.w.spindle ? Math.min(1, discFrac + gap / SPIN_UP) : Math.max(0, discFrac - gap / SPIN_DOWN);
+      const turned = W.v / Math.max(0.02, W.r0 + W.pitch * W.n) * discFrac * Math.min(0.1, gap);
+      if (turned > 0) {
+        discRot = (discRot + turned) % TAU; discEl.style.transform = 'rotate(' + discRot.toFixed(4) + 'rad)';
+        for (let k = 0; k < discCopies.length; k++) discCopies[k].style.transform = 'rotate(' + (discRot - turned * (k + 1) / SMEAR).toFixed(4) + 'rad)';
+      }
+      discSmearShow(turned > 0);
+    }
   }
   return { draw: draw, animate: animate };
 }

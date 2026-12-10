@@ -63,7 +63,7 @@ function styleSignature() {
 }
 
 (async function () {
-  const browser = await puppeteer().launch({ executablePath: CHROME, headless: true, args: ['--autoplay-policy=user-gesture-required'] });
+  const browser = await puppeteer().launch({ executablePath: CHROME, headless: true, args: ['--autoplay-policy=user-gesture-required', '--mute-audio'] });   // muted: nothing from this check reaches the speakers
   async function open(file, width) {
     const p = await browser.newPage(); await p.setViewport({ width: width || 1500, height: 1400 });
     p.errs = []; p.on('console', function (m) { if (m.type() === 'error') p.errs.push(m.text()); }); p.on('pageerror', function (e) { p.errs.push('PAGE ERROR ' + e.message); });
@@ -123,6 +123,16 @@ function styleSignature() {
   const turnA = await spin(); await sleep(400); const turnB = await spin(); await p.click('#slp-bRun'); await sleep(300); const stillA = await spin(); await sleep(600); const stillB = await spin(), label = await text(p, '#slp-bRun');
   await p.click('#slp-bRun'); await sleep(400); const turnC = await spin();
   check('Pause: the disc turns while running, stands still while paused, turns again on Running', turnA !== turnB && label === 'Paused' && stillA === stillB && turnC !== stillB, 'running ' + turnA + ' -> ' + turnB + '; paused ' + stillA + ' -> ' + stillB + '; running again ' + turnC);
+  // The disc in the window: one label design shown in every copy; at speed, SMEAR copies fanned back over the angle turned in the frame
+  const discLook = await p.evaluate(function () { const mix = document.getElementById('slp-discMix'), k = Array.prototype.slice.call(mix.children), first = k[0];
+    const ang = function (e) { return parseFloat((e.style.transform.match(/rotate\(([-\d.]+)rad/) || [0, 'NaN'])[1]); };
+    const shown = function (c) { return Array.prototype.filter.call(c.querySelectorAll('g[data-d]'), function (g) { return g.style.display !== 'none'; }).map(function (g) { return g.getAttribute('data-d'); }).join('+'); };
+    const designs = k.map(shown).filter(function (v, i, a) { return a.indexOf(v) === i; }), fan = (ang(first) - ang(k[k.length - 1]) + 4 * Math.PI) % (2 * Math.PI) * 180 / Math.PI;
+    return { copies: k.length, showing: k.filter(function (e) { return !e.hidden; }).length, designs: designs, pick: first.getAttribute('data-design'), fan: fan,
+      names: Array.prototype.map.call(first.querySelectorAll('g[data-d]'), function (g) { return g.getAttribute('data-d'); }), filters: (first.style.filter + ' ' + mix.style.filter) }; });
+  check('Disc in the window: 24 copies fanned over one frame\'s turn, all showing the one design tossed for, mixed through the light and screen filters',
+    discLook.copies === 24 && discLook.showing === 24 && discLook.designs.length === 1 && discLook.designs[0] === discLook.pick && discLook.names.indexOf(discLook.pick) >= 0 && discLook.names.length === 2 &&
+    discLook.fan > 5 && discLook.fan < 120 && /dc-light/.test(discLook.filters) && /dc-screen/.test(discLook.filters), JSON.stringify(discLook));
   const card = await p.evaluate(function () {
     const g = function (id) { return document.getElementById('slp-' + id); }, order = ['bLoad', 'bEmpty', 'preset', 'bImg', 'custom'].map(g);
     const inOrder = order.every(function (e, i) { return i === 0 || (order[i - 1].compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING); });
@@ -328,6 +338,9 @@ function styleSignature() {
   const width = await q.evaluate(function () { return document.querySelector('.slp50p').getBoundingClientRect().width; });
   const s2 = await open(file, Math.round(width)); await waitMode(s2, 0x30);
   const w2 = await s2.evaluate(function () { return document.querySelector('.slp50p').getBoundingClientRect().width; });
+  // each page tosses for its own disc label; show the same one in both, so that what is compared is the styling and not the toss
+  const sameDisc = function () { const g = document.querySelectorAll('#slp-discMix g[data-d]'), n = g[0].getAttribute('data-d'); Array.prototype.forEach.call(g, function (e) { e.style.display = e.getAttribute('data-d') === n ? '' : 'none'; }); };
+  await s2.evaluate(sameDisc); await q.evaluate(sameDisc);
   const a = await s2.evaluate(styleSignature), b = await q.evaluate(styleSignature); let diffs = [];
   if (w2 !== width) diffs.push('player width differs: ' + w2 + ' standalone, ' + width + ' in the host page');
   if (a.length !== b.length) diffs.push('element count differs: ' + a.length / 2 + ' vs ' + b.length / 2);

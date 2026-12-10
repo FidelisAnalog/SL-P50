@@ -48,6 +48,7 @@
 /* The disc turns inside a square. The wrap clips it, so the square's turning corners never add scrollable
    overflow to .slp-panels (which would let a scroll-into-view shift the panel art inside its frame). */
 .slp50p .slp-discwrap{position:absolute;z-index:0;overflow:hidden;background:#0a0d11}
+.slp50p .slp-discmix{position:absolute;left:0;top:0;width:100%;height:100%}
 .slp50p .slp-disc{position:absolute;left:0;width:100%;transform-origin:50% 50%;will-change:transform}
 .slp50p .slp-disc svg{display:block;width:100%;max-width:none;height:100%}
 /* only the controls take the pointer; the rest of the art lets it through */

@@ -69,8 +69,9 @@ def main():
     # ---- panels and geometry
     geo = geometry.export()
     top = top_panel.render()
-    ctl = control_panel.render(strip_metadata(read('ref', 'CDDAlogo.svg')))
-    dsc = disc.render()
+    logo = strip_metadata(read('ref', 'CDDAlogo.svg'))
+    ctl = control_panel.render(logo)
+    dsc = disc.render(logo)
     write(top, 'build', 'top_panel.svg'); write(ctl, 'build', 'control_panel.svg'); write(dsc, 'build', 'disc.svg')
     write(json.dumps(geo, indent=1, ensure_ascii=False) + '\n', 'build', 'geometry.json')
 
