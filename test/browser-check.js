@@ -282,10 +282,16 @@ function styleSignature() {
   let c = await centre(p, '#slp-spkBtn'); await p.mouse.click(c.x, c.y); await sleep(80); const sp1 = await sent(p, 'speaker'), ar1 = await p.$eval('#slp-spkBtn', function (e) { return e.getAttribute('aria-pressed'); });
   await p.mouse.click(c.x, c.y); await sleep(80); const sp2 = await sent(p, 'speaker');
   check('Speaker switch: push off, push on', c.hit && sp1.length === 1 && sp1[0].on === false && ar1 === 'false' && sp2.length === 1 && sp2[0].on === true, JSON.stringify([sp1, ar1, sp2]));
+  // The firmware lights the fader start lamp only with the switch on and the fader down at its infinity mark.
   c = await centre(p, '#slp-fstartBtn'); await p.mouse.click(c.x, c.y); await sleep(80); const fs1 = (await sent(p, 'sw')).filter(function (m) { return m.name === 'faderStart'; });
   const lamp = function () { return p.evaluate(function () { return { lit: document.getElementById('slp-led-fstart').classList.contains('slp-on'), firmware: SLP50P.player.snap().disp.ind.fader }; }); };
-  await sleep(1500); const led = await lamp(); await p.mouse.click(c.x, c.y); await sleep(80); const fs2 = (await sent(p, 'sw')).filter(function (m) { return m.name === 'faderStart'; }); await sleep(1500); const ledOff = await lamp();
-  check('Fader start switch: push on, push off; its lamp is the firmware\'s, lit in stop while the switch is on', c.hit && fs1.length === 1 && fs1[0].on === true && led.lit && led.firmware && fs2.length === 1 && fs2[0].on === false && !ledOff.lit && !ledOff.firmware, JSON.stringify([fs1, led, fs2, ledOff]));
+  await sleep(1500); const ledUp = await lamp();                                            // switch on, fader on its 0 mark
+  await p.evaluate(function () { SLP50P.player.controls.fader.set(1e9); }); await sleep(1500); const led = await lamp();   // fader slid down to infinity (set() stops at the end of the slot)
+  await clearSent(p); await p.mouse.click(c.x, c.y); await sleep(80); const fs2 = (await sent(p, 'sw')).filter(function (m) { return m.name === 'faderStart'; }); await sleep(1500); const ledOff = await lamp();
+  await p.evaluate(function () { const f = SLP50P.player.controls.fader; f.set(f.zeroY); }); await clearSent(p);
+  check('Fader start switch: push on, push off; its lamp is the firmware\'s, lit in stop only with the switch on and the fader at infinity',
+    c.hit && fs1.length === 1 && fs1[0].on === true && !ledUp.lit && !ledUp.firmware && led.lit && led.firmware && fs2.length === 1 && fs2[0].on === false && !ledOff.lit && !ledOff.firmware,
+    JSON.stringify({ switchOn: fs1, faderAtZero: ledUp, faderAtInfinity: led, switchOff: fs2, after: ledOff }));
 
   // ---- ROM sockets
   const loadRom = async function (slot, f) { const [fc] = await Promise.all([p.waitForFileChooser(), p.click('[data-romload="' + slot + '"]')]); await fc.accept([f]); await sleep(500); };
