@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Disc art seen through the door window. Two label designs drawn from photos of early discs: the black triangle
-and the target. One drawing holds both, each in a group marked data-d="name"; the page shows one and spins it.
+"""Disc art seen through the door window. Label designs drawn from photos of early discs: the black triangle and the
+target in three colourings. One drawing holds them all, each in a group marked data-d="name"; the page shows one and spins it.
 Transparent background.   render(logo_svg) -> SVG text
 usage: python3 disc.py [out.svg] [path/to/CDDAlogo.svg]"""
 import os, re, sys
@@ -90,7 +90,7 @@ def _triangle(d):
     o.append(_centre(0.348))
     return '\n '.join(o)
 
-def _target(d, face, accent, ink='#1b1b1d', seed=7):
+def _target(d, face, accent, mark='#1b1b1d', ink='#1b1b1d', seed=7):
     # Measured from a photo, in radii of the whole disc. Paint out to a ring at 0.868; bare silver outside the ring with a
     # band of small print at 0.92 to 0.96; then the clear edge of the disc, which shows dark. A row of blocks across the
     # middle, in pairs either side of where the two marks sit; a block on the ring at top, bottom, left and right.
@@ -100,8 +100,8 @@ def _target(d, face, accent, ink='#1b1b1d', seed=7):
     for x0, x1 in ((0.214, 0.292), (0.304, 0.379), (0.656, 0.734), (0.747, 0.823), (0.853, 0.957)):
         o.append(_rect(x0, -hh, x1, hh, accent)); o.append(_rect(-x1, -hh, -x0, hh, accent))
     o.append(_rect(-hh, -0.957, hh, -0.853, accent)); o.append(_rect(-hh, 0.853, hh, 0.957, accent))
-    o.append(_shield_mark(-0.515, 0.005, 0.189, 0.219, ink, face))
-    o.append(_disc_mark(d, 0.401, 0.631, 0.010, ink))
+    o.append(_shield_mark(-0.515, 0.005, 0.189, 0.219, mark, face))            # mark: the ink of the two marks on the paint; ink: the small print on the silver
+    o.append(_disc_mark(d, 0.401, 0.631, 0.010, mark))
     o.append(_centre(0.199))
     return '\n '.join(o)
 
@@ -110,7 +110,9 @@ def _target(d, face, accent, ink='#1b1b1d', seed=7):
 BLEND = 2.2
 
 DESIGNS = [('triangle', 'Triangle', lambda d: _triangle(d)),
-           ('target-red', 'Target, red on grey', lambda d: _target(d, '#b6b8bc', '#c9391f'))]
+           ('target-red', 'Target, red on grey', lambda d: _target(d, '#b6b8bc', '#c9391f')),
+           ('target-yellow', 'Target, purple on yellow', lambda d: _target(d, '#d8d046', '#7a5ca6')),
+           ('target-blue', 'Target, red on light blue', lambda d: _target(d, '#93d0d6', '#cf3d28', mark='#c6e8eb'))]
 
 def render(logo_svg):
     V, R = DISC_VIEW, float(DISC_ART_R)

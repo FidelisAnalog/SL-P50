@@ -131,7 +131,7 @@ function styleSignature() {
     return { copies: k.length, showing: k.filter(function (e) { return !e.hidden; }).length, designs: designs, pick: first.getAttribute('data-design'), fan: fan,
       names: Array.prototype.map.call(first.querySelectorAll('g[data-d]'), function (g) { return g.getAttribute('data-d'); }), filters: (first.style.filter + ' ' + mix.style.filter) }; });
   check('Disc in the window: 24 copies fanned over one frame\'s turn, all showing the one design tossed for, mixed through the light and screen filters',
-    discLook.copies === 24 && discLook.showing === 24 && discLook.designs.length === 1 && discLook.designs[0] === discLook.pick && discLook.names.indexOf(discLook.pick) >= 0 && discLook.names.length === 2 &&
+    discLook.copies === 24 && discLook.showing === 24 && discLook.designs.length === 1 && discLook.designs[0] === discLook.pick && discLook.names.indexOf(discLook.pick) >= 0 && discLook.names.length === 4 &&
     discLook.fan > 5 && discLook.fan < 120 && /dc-light/.test(discLook.filters) && /dc-screen/.test(discLook.filters), JSON.stringify(discLook));
   const card = await p.evaluate(function () {
     const g = function (id) { return document.getElementById('slp-' + id); }, order = ['bLoad', 'bEmpty', 'preset', 'bImg', 'custom'].map(g);
