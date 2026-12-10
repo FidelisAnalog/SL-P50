@@ -83,9 +83,15 @@ function makeDisplay(P) {
   // then join up. The copies are mixed as light, not as screen values, by the two filters the disc drawing carries: each
   // copy through "light", the stack through "screen". A disc that is not turning is one sharp copy.
   //
+  // Coming and going: when the holder closes on a disc the disc fades in over FADE seconds. When the holder opens, the disc
+  // stays until it has been still for REST seconds and then fades out over FADE. The firmware fires the door plunger about
+  // 0.75 s after it switches the spindle off, so the disc is in the window a little after the holder has opened, as a real
+  // disc is until the operator lifts it out.
+  //
   // The drawing holds every label design, each in a group marked data-d. One is shown; which one is tossed for each time a disc goes in.
-  const SMEAR = 24, SPIN_UP = 1.0, SPIN_DOWN = 0.5, TAU = 2 * Math.PI;
-  const discEl = $('discSpin'), discMix = $('discMix'), discCopies = []; let discRot = 0, discShown = false, discSmear = false, discFrac = 0, discFor = null, discArt = [], discNames = [];
+  const SMEAR = 24, SPIN_UP = 1.0, SPIN_DOWN = 0.5, REST = 0.5, FADE = 0.25, TAU = 2 * Math.PI;
+  const discEl = $('discSpin'), discMix = $('discMix'), discCopies = [];
+  let discRot = 0, discShown = false, discSmear = false, discFrac = 0, discStill = 0, discFade = 0, discFadeSet = -1, discFor = null, discArt = [], discNames = [];
   (function () {
     // The disc art is a square of this side, centred on the hub. Its backing (the wrap) is that square cut off at the
     // top of the control panel, so nothing of it lies behind the display panel where the seam between the two could show it.
@@ -117,18 +123,22 @@ function makeDisplay(P) {
     const sv = surgeStep(dt);
     needle(needles[0], sv !== null ? sv : (S ? S.vu.l : 0)); needle(needles[1], sv !== null ? sv : (S ? S.vu.r : 0));
     if (W.disc && W.disc !== discFor) { discFor = W.disc; discToss(); }   // a disc has gone in (the holder is open, so the change is not seen)
-    const show = !!(S && S.w.disc && W.doorClosed);
-    if (show !== discShown) { discShown = show; discEl.hidden = !show; if (!show) discFrac = 0; }
-    if (!show) discSmearShow(false);
-    else if (gap > 0) {                                          // paused: the last frame's picture stays
-      discFrac = S.w.spindle ? Math.min(1, discFrac + gap / SPIN_UP) : Math.max(0, discFrac - gap / SPIN_DOWN);
+    const want = !!(S && S.w.disc && W.doorClosed);
+    if (gap > 0) {                                               // paused: nothing moves and nothing fades
+      // the firmware switches the spindle on within a twentieth of a second of the holder closing: the run-up waits for the fade-in
+      discFrac = (want && S.w.spindle && discFade >= 1) ? Math.min(1, discFrac + gap / SPIN_UP) : (want && S.w.spindle) ? discFrac : Math.max(0, discFrac - gap / SPIN_DOWN);
       const turned = W.v / Math.max(0.02, W.r0 + W.pitch * W.n) * discFrac * Math.min(0.1, gap);
       if (turned > 0) {
-        discRot = (discRot + turned) % TAU; discEl.style.transform = 'rotate(' + discRot.toFixed(4) + 'rad)';
+        discStill = 0; discRot = (discRot + turned) % TAU; discEl.style.transform = 'rotate(' + discRot.toFixed(4) + 'rad)';
         for (let k = 0; k < discCopies.length; k++) discCopies[k].style.transform = 'rotate(' + (discRot - turned * (k + 1) / SMEAR).toFixed(4) + 'rad)';
-      }
+      } else discStill += gap;
       discSmearShow(turned > 0);
+      if (want) discFade = Math.min(1, discFade + gap / FADE);
+      else if (discStill >= REST) discFade = Math.max(0, discFade - gap / FADE);
     }
+    const show = want || discFade > 0;
+    if (show !== discShown) { discShown = show; discEl.hidden = !show; if (!show) discSmearShow(false); }
+    if (discFade !== discFadeSet) { discFadeSet = discFade; discMix.style.opacity = discFade.toFixed(3); }
   }
   return { draw: draw, animate: animate };
 }

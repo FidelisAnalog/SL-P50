@@ -154,6 +154,7 @@ function styleSignature() {
   // ---- disc image: selection errors, then the image goes in
   if (!fs.existsSync(IMG + 'test.cue')) { console.error('test images missing: run node test/mkimg.js first'); process.exit(2); }
   await press(p, '2C'); await p.waitForFunction(function () { return !SLP50P.player.P.W.doorClosed; }, { timeout: 15000 });
+  await p.waitForFunction(function () { return document.getElementById('slp-discSpin').hidden; }, { timeout: 5000 }).catch(function () {});   // the disc rests, then fades out
   check('Open key: the firmware releases the holder; the open lamp is lit, by the firmware\'s output', await p.evaluate(function () { return document.getElementById('slp-led-open').classList.contains('slp-on') && SLP50P.player.snap().disp.ind.open && document.getElementById('slp-discSpin').hidden; }), JSON.stringify(await state(p)));
   const pick = async function (names) { const h = await p.$('#slp-imgFiles'); await h.uploadFile.apply(h, names.map(function (n) { return IMG + n; })); await sleep(500); return text(p, '#slp-imgStat'); };
   const e1 = await pick(['test.cue']), e2 = await pick(['test.bin']), okSel = await pick(['test.cue', 'test.bin']);
