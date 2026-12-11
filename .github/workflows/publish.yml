@@ -1,0 +1,33 @@
+name: Publish to site
+
+# On every push to main: run the panel geometry check, build, and open (or
+# update) one pull request in the site repo with the built script and
+# stylesheet. If the site already has this exact build, nothing happens. The
+# site's page that loads these two files lives in the site repo and is not
+# touched from here.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    uses: FidelisAnalog/tool-publish/.github/workflows/publish.yml@v1
+    with:
+      tool: sl-p50p
+      target_repo: FidelisAnalog/Documentation
+      app_client_id: ${{ vars.PUBLISH_APP_CLIENT_ID }}
+      runtime: python
+      build: |
+        python3 test/geometry-gate.py
+        python3 build.py
+      files: |
+        dist/embed/sl-p50p.js => assets/tools/sl-p50p.js
+        dist/embed/sl-p50p.css => assets/tools/sl-p50p.css
+      merge: manual
+    secrets:
+      app_private_key: ${{ secrets.PUBLISH_APP_PRIVATE_KEY }}
