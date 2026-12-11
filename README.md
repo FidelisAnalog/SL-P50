@@ -36,6 +36,12 @@ Python 3, standard library only. It reads `src/`, `panels/`, `rom/`, `syms.json`
 
 The same inputs always give the same bytes.
 
+### How this repo publishes to myhi.fi
+
+Nothing is copied by hand. Every push to `main` runs `.github/workflows/publish.yml`: the panel geometry check (`test/geometry-gate.py`), then the build, then a pull request in the site's repository (`FidelisAnalog/Documentation`) containing `sl-p50p.js` and `sl-p50p.css`, if they differ from what the site has. Merging that pull request puts the build live at `https://myhi.fi/tools/sl-p50p`.
+
+The page that mounts the player belongs to the site's repository, not to this one.
+
 ## Layout
 
 | Path | What it is |
